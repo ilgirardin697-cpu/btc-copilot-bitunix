@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "projectId": "6c6bb439-74e8-44f8-9af8-3777e38ada89",
+  "environmentId": "16363ee1-7337-4d0f-a168-63a88d00dbe8",
+  "serviceId": "1ad33c88-747e-4aab-83bd-0630d3cc551c",
+  "service": "igod-paper-trader",
+  "mode": "PAPER_ONLY",
+  "trade_authority": "NONE",
+  "real_execution": false,
+  "activation": "REQUIRES_EXPLICIT_OWNER_APPROVAL",
+  "stagedPatch": "710c7884-43fe-459f-ad97-4332fc49279b",
+  "volume": {
+    "id": "f09c9e01-eb88-4130-8e0e-2964f0a89c11",
+    "name": "igod-paper-data",
+    "mountPath": "/data",
+    "sizeMB": 1000,
+    "region": "europe-west4-drams3a"
+  },
+  "desiredServiceUpdate": {
+    "projectId": "6c6bb439-74e8-44f8-9af8-3777e38ada89",
+    "environmentId": "16363ee1-7337-4d0f-a168-63a88d00dbe8",
+    "serviceId": "1ad33c88-747e-4aab-83bd-0630d3cc551c",
+    "sleepApplication": false,
+    "restartPolicyType": "ALWAYS",
+    "regions": {
+      "europe-west4-drams3a": {
+        "numReplicas": 1
+      }
+    },
+    "limits": {
+      "memoryGB": 0.5,
+      "vCPUs": 0.5
+    },
+    "overlapSeconds": 0,
+    "drainingSeconds": 30,
+    "staged": true
+  },
+  "source": {
+    "type": "PUBLIC_DOCKER_IMAGE_BY_DIGEST",
+    "image": "PENDING_LINUX_BUILD_AND_REVIEW",
+    "automatic_repository_deploys": false
+  },
+  "privateVariables": [],
+  "sharedVariableReferences": [],
+  "publicDomains": [],
+  "existingResourcesMayChange": false,
+  "gates": {
+    "github_write": false,
+    "december_data_acquired": false,
+    "unit_tests": true,
+    "application_capability_probe": true,
+    "linux_docker_build": false,
+    "owner_activation_approval": false
+  }
+}

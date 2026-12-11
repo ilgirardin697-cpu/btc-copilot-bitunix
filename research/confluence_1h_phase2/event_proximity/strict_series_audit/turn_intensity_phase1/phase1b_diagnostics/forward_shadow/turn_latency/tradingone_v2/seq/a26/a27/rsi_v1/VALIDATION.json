@@ -1,0 +1,22 @@
+{
+  "full_regression_before_final_journal_and_cache_fixes": {
+    "name": "paper-v1-regression-complete.log",
+    "sha256": "841bbb72c0fda09333e29895610c65138461fb4968664fe867553f4b46975c21",
+    "result": "Ran 1529 tests in 509.153s"
+  },
+  "final_specific_suite": {
+    "name": "paper-v1-tests-final.log",
+    "sha256": "3a41fad8434439573ee09efd39cde106588150bab4cc32c5b2505ec0079557cc",
+    "result": "Ran 33 tests in 42.600s"
+  },
+  "final_changes_covered_by_specific_suite": [
+    "prospective entry/closed execution labels",
+    "rollback discards in-memory H1 cache; retries derive the frame from received raw data"
+  ],
+  "original_evidence_sha256": "5fe41274600af06bb311185029d40533875e3921037208f02c7dc695857d9233",
+  "new_historical_results": "NOT_ACQUIRED_NETWORK_WINERROR_10013",
+  "new_prospective_results": "NOT_ARMED",
+  "github_publication": "BLOCKED_READ_ONLY_IDENTITY_AND_LOCAL_NETWORK",
+  "docker_build": "PENDING",
+  "railway_activation": false
+}

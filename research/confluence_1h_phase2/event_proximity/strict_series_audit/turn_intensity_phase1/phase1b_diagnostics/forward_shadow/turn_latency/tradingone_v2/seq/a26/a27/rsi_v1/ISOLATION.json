@@ -1,0 +1,24 @@
+{
+  "checks": {
+    "private_dns": "DENIED_BEFORE_IO",
+    "private_socket": "DENIED_BEFORE_IO",
+    "order_http": "DENIED_BEFORE_IO",
+    "order_get": "DENIED_BEFORE_IO",
+    "executor": "DENIED_BEFORE_IO",
+    "private_file": "DENIED_BEFORE_IO",
+    "outside_volume_write": "DENIED_BEFORE_IO"
+  },
+  "pure_indicator_smoke": 300,
+  "real_execution": false,
+  "trade_authority": "NONE",
+  "platform": "win32",
+  "python": "3.12.12",
+  "credential_environment": "REFUSED_WITHOUT_VALUE_DISCLOSURE",
+  "worker_armed": false,
+  "public_requests_made": 0,
+  "docker_linux_build": "PENDING_NO_LOCAL_DOCKER",
+  "source_files_verified": 42,
+  "source_zip_reproducibility": "TWO_EXPORTS_BYTE_IDENTICAL",
+  "source_archive_sha256": "99a8b681bdc7e04167e4109f45a35ca2382fe63eefc36c536e78f27a9a777069",
+  "source_manifest_sha256": "b008e3caa4fb3af5df599c919f427c9f5e7d489af955a053a26c200c57e1c2ba"
+}
