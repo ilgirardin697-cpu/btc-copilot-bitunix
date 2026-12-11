@@ -1,0 +1,12 @@
+{
+  "separate_python_processes": 3,
+  "all_exit_codes": 0,
+  "bootstrap_batches": 1,
+  "resumed_batches": 2,
+  "duplicate_status": "DUPLICATE_NOOP",
+  "complete_checkpoint_identical_to_verified_reference": true,
+  "checkpoint_state_sha256": "bcba0dfee76488e28d7be190cb81403deb0f2c40ed57ebf7c472acd0f429c906",
+  "sqlite_integrity": "ok",
+  "real_execution": false,
+  "trade_authority": "NONE"
+}

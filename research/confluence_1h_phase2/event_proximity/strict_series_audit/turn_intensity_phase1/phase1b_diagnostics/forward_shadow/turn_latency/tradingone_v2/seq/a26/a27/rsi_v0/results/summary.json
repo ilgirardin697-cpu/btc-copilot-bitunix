@@ -1,0 +1,205 @@
+{
+  "start": 1794960000000,
+  "cutoff": 1795676400000,
+  "initial_anchor_index": 3204,
+  "initial_anchor_close": 1794960000000,
+  "input_sha256": {
+    "1h": "a2019070edb55e496784585b7cff2c60815b5d8aa2ab5075ffc7c79cd070698c",
+    "15m": "8b775db0bf64db18cf8b2845954b4dad076e828749d33d61e0d000db367b4134"
+  },
+  "matched_hours": 367,
+  "venue": "BINANCE_SPOT_ASSERTED_BY_INPUT",
+  "results": {
+    "LOW27_ALMA4": {
+      "summary": {
+        "completed": 5,
+        "long": 2,
+        "short": 3,
+        "net_realized": 104.75844179647805,
+        "marked_equity": 10093.58404295937,
+        "max_close_drawdown": 0.0038307644412354886,
+        "halted": false,
+        "censored_open": {
+          "id": "2384fbaf6212e3414d7a",
+          "side": 1,
+          "at": 1795662000000,
+          "signal_price": 60716.01,
+          "atr": 653.9979194170285,
+          "pivot": 60457.74,
+          "thesis_level": 60457.74,
+          "entry": 60746.358,
+          "entry_at": 1795662000000,
+          "qty": 0.04465751826248673,
+          "left": 0.04465751826248673,
+          "initial_stop": 59765.361120874455,
+          "stop": 59765.361120874455,
+          "target": 61353.82158,
+          "risk": 50.52379220898237,
+          "entry_fee": 2.7127815917645566,
+          "exit_fees": 0.0,
+          "gross": 0.0,
+          "tp1": false,
+          "ambiguous": false,
+          "peak": 61126.33,
+          "trough": 60380.01,
+          "mfe": 0.006255058122167614,
+          "mae": 0.006030781302148157,
+          "stop_kind": "INITIAL_STOP"
+        },
+        "pending": [],
+        "win_rate": 1.0,
+        "validation": "NOT_ESTIMATED_SELECTED_ENGINEERING_SAMPLE"
+      },
+      "ledger_tip": "b388022deea3d1afb223818946e05aa6abc78f10c08c9a84e24044e16640a6b9",
+      "records": 1025,
+      "economics": {
+        "entries": 6,
+        "exit_fills": 10,
+        "decisions": {
+          "WAIT": 192,
+          "SHORT": 3,
+          "LONG": 4
+        },
+        "rejections": {
+          "POSITION_OPEN_NO_AVERAGING": 1
+        },
+        "gross_closed": 133.82692111127008,
+        "entry_fees_all": 17.238541288402075,
+        "exit_fees_all": 14.54271961815451,
+        "fees_all": 31.781260906556586,
+        "marked_net": 93.58404295936998,
+        "open_unrealized": -8.461617245338857,
+        "profit_factor": null
+      }
+    },
+    "LOW29_EMA4": {
+      "summary": {
+        "completed": 5,
+        "long": 2,
+        "short": 3,
+        "net_realized": 53.30214895213692,
+        "marked_equity": 10042.18465331982,
+        "max_close_drawdown": 0.00869878724478862,
+        "halted": false,
+        "censored_open": {
+          "id": "b82a010be9987f25f1c4",
+          "side": 1,
+          "at": 1795662000000,
+          "signal_price": 60716.01,
+          "atr": 653.9979194170285,
+          "pivot": 60457.74,
+          "thesis_level": 60457.74,
+          "entry": 60746.358,
+          "entry_at": 1795662000000,
+          "qty": 0.04443010952722089,
+          "left": 0.04443010952722089,
+          "initial_stop": 59765.361120874455,
+          "stop": 59765.361120874455,
+          "target": 61353.82158,
+          "risk": 50.2665107447607,
+          "entry_fee": 2.698967339319771,
+          "exit_fees": 0.0,
+          "gross": 0.0,
+          "tp1": false,
+          "ambiguous": false,
+          "peak": 61126.33,
+          "trough": 60380.01,
+          "mfe": 0.006255058122167614,
+          "mae": 0.006030781302148157,
+          "stop_kind": "INITIAL_STOP"
+        },
+        "pending": [],
+        "win_rate": 0.8,
+        "validation": "NOT_ESTIMATED_SELECTED_ENGINEERING_SAMPLE"
+      },
+      "ledger_tip": "8a34d52ea27543b872c9bc4c45d9f6ccb012ac4f8fe2581093b8d41c9d1386f9",
+      "records": 1023,
+      "economics": {
+        "entries": 6,
+        "exit_fills": 9,
+        "decisions": {
+          "WAIT": 193,
+          "SHORT": 3,
+          "LONG": 3
+        },
+        "rejections": {},
+        "gross_closed": 85.48382401426028,
+        "entry_fees_all": 18.821357919362644,
+        "exit_fees_all": 16.059284482080475,
+        "fees_all": 34.88064240144312,
+        "marked_net": 42.18465331982043,
+        "open_unrealized": -8.418528292999326,
+        "profit_factor": 2.0614457381727433
+      }
+    },
+    "LOW27_SMA4": {
+      "summary": {
+        "completed": 5,
+        "long": 2,
+        "short": 3,
+        "net_realized": 97.45684251168089,
+        "marked_equity": 10079.550598176376,
+        "max_close_drawdown": 0.005774348650815696,
+        "halted": false,
+        "censored_open": {
+          "id": "297a1d8a517341010484",
+          "side": 1,
+          "at": 1795658400000,
+          "signal_price": 60873.72,
+          "atr": 666.7669901414152,
+          "pivot": 60457.74,
+          "thesis_level": 60457.74,
+          "entry": 60904.156859999996,
+          "entry_at": 1795658400000,
+          "qty": 0.04386839072784946,
+          "left": 0.04386839072784946,
+          "initial_stop": 59904.006374787874,
+          "stop": 59904.006374787874,
+          "target": 61513.19842859999,
+          "risk": 50.48728421255841,
+          "entry_fee": 2.671767350084713,
+          "exit_fees": 0.0,
+          "gross": 0.0,
+          "tp1": false,
+          "ambiguous": false,
+          "peak": 61126.33,
+          "trough": 60380.01,
+          "mfe": 0.0036479142221887127,
+          "mae": 0.008606093360833261,
+          "stop_kind": "INITIAL_STOP"
+        },
+        "pending": [],
+        "win_rate": 1.0,
+        "validation": "NOT_ESTIMATED_SELECTED_ENGINEERING_SAMPLE"
+      },
+      "ledger_tip": "c403fa7003d250e687f328ba20ba1fdb79e04a165728f075bf0ac4b6c7e2d0e6",
+      "records": 1024,
+      "economics": {
+        "entries": 6,
+        "exit_fills": 10,
+        "decisions": {
+          "WAIT": 192,
+          "SHORT": 3,
+          "LONG": 4
+        },
+        "rejections": {
+          "POSITION_OPEN_NO_AVERAGING": 1
+        },
+        "gross_closed": 126.50324068114693,
+        "entry_fees_all": 17.186962723710987,
+        "exit_fees_all": 14.531202795839775,
+        "fees_all": 31.718165519550762,
+        "marked_net": 79.5505981763763,
+        "open_unrealized": -15.234476985220681,
+        "profit_factor": null
+      }
+    }
+  },
+  "execution": "MODELED_15M_OPEN_ADVERSE_FIRST_NOT_ACTUAL_FILL",
+  "shorts": "SYNTHETIC_DIRECTIONAL_PAPER_NOT_FUTURES",
+  "fees": "EXISTING_PAPER_ASSUMPTIONS",
+  "evidence": "EXPLORATORY_NOT_VALIDATED_NO_PRIVATE_PARITY",
+  "selection": "ALL_THREE_REPORTED_NO_WINNER_SELECTED",
+  "trade_authority": "NONE",
+  "real_execution": false
+}

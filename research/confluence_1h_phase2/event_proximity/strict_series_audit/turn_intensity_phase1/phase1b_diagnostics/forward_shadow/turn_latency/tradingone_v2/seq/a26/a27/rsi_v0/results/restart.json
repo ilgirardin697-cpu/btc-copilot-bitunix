@@ -1,0 +1,9 @@
+{
+  "first_cutoff": 1795305600000,
+  "first_batches": 1,
+  "final_batches": 2,
+  "duplicate_status": "DUPLICATE_NOOP",
+  "profiles_identical_to_full_replay": 3,
+  "checkpoint_cutoff": 1795676400000,
+  "execution": "HISTORICAL_MODELED_CATCHUP_NOT_LIVE_TRADES"
+}

@@ -1,0 +1,5 @@
+evidence/data/raw/* -text
+*.zip -text
+*.csv.gz -text
+*.jsonl.gz -text
+*.sqlite -text
