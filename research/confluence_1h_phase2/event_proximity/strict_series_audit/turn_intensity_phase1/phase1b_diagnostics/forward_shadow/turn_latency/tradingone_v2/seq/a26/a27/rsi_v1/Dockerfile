@@ -1,4 +1,4 @@
-FROM python:3.12-slim-bookworm AS runtime
+FROM python:3.12-slim-bookworm AS base
 WORKDIR /app
 RUN pip install --no-cache-dir numpy==2.3.5
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
@@ -47,4 +47,10 @@ COPY ["research/confluence_1h_phase2/event_proximity/strict_series_audit/turn_in
 COPY ["research/confluence_1h_phase2/event_proximity/strict_series_audit/turn_intensity_phase1/phase1b_diagnostics/forward_shadow/turn_latency/tradingone_v2/sources/tsa.pine", "/app/research/confluence_1h_phase2/event_proximity/strict_series_audit/turn_intensity_phase1/phase1b_diagnostics/forward_shadow/turn_latency/tradingone_v2/sources/tsa.pine"]
 COPY ["research/confluence_1h_phase2/event_proximity/strict_series_audit/turn_intensity_phase1/phase1b_diagnostics/forward_shadow/turn_latency/tradingone_v2/seq/a26/a27/rsi_v1/source_manifest.json", "/app/source_manifest.json"]
 RUN python -I /app/research/confluence_1h_phase2/event_proximity/strict_series_audit/turn_intensity_phase1/phase1b_diagnostics/forward_shadow/turn_latency/tradingone_v2/seq/a26/a27/rsi_v1/launch.py --isolation-check > /tmp/igod-isolation.json
+FROM base AS verification
+COPY ["research/confluence_1h_phase2/event_proximity/strict_series_audit/turn_intensity_phase1/phase1b_diagnostics/forward_shadow/turn_latency/tradingone_v2/seq/a26/a27/rsi_v1/test_pilot.py", "/app/research/confluence_1h_phase2/event_proximity/strict_series_audit/turn_intensity_phase1/phase1b_diagnostics/forward_shadow/turn_latency/tradingone_v2/seq/a26/a27/rsi_v1/test_pilot.py"]
+COPY ["research/confluence_1h_phase2/event_proximity/strict_series_audit/turn_intensity_phase1/phase1b_diagnostics/forward_shadow/turn_latency/tradingone_v2/seq/a26/a27/rsi_v1/test_isolation.py", "/app/research/confluence_1h_phase2/event_proximity/strict_series_audit/turn_intensity_phase1/phase1b_diagnostics/forward_shadow/turn_latency/tradingone_v2/seq/a26/a27/rsi_v1/test_isolation.py"]
+RUN ["python", "-c", "import hashlib,json,pathlib,sys,unittest; root=pathlib.Path('/app'); m=json.loads((root/'source_manifest.json').read_text()); assert all(hashlib.sha256((root/n).read_bytes()).hexdigest()==h for n,h in m['verification_files'].items()); (root/'.git').touch(); s=unittest.defaultTestLoader.loadTestsFromNames(['research.confluence_1h_phase2.event_proximity.strict_series_audit.turn_intensity_phase1.phase1b_diagnostics.forward_shadow.turn_latency.tradingone_v2.seq.a26.a27.rsi_v1.test_pilot', 'research.confluence_1h_phase2.event_proximity.strict_series_audit.turn_intensity_phase1.phase1b_diagnostics.forward_shadow.turn_latency.tradingone_v2.seq.a26.a27.rsi_v1.test_isolation']); r=unittest.TextTestRunner(verbosity=2).run(s); sys.exit(1) if not r.wasSuccessful() else None; pathlib.Path('/tmp/igod-unit-tests.json').write_text(json.dumps(dict(tests=r.testsRun,success=True,python=sys.version,market_results=False)))"]
+FROM base AS runtime
+COPY --from=verification /tmp/igod-unit-tests.json /tmp/igod-unit-tests.json
 ENTRYPOINT ["python", "-I", "/app/research/confluence_1h_phase2/event_proximity/strict_series_audit/turn_intensity_phase1/phase1b_diagnostics/forward_shadow/turn_latency/tradingone_v2/seq/a26/a27/rsi_v1/launch.py"]

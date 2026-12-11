@@ -1,14 +1,16 @@
 """Quote-time adapter around the unchanged seq.Paper accounting and entry engine."""
 from copy import deepcopy
 import math
+from numbers import Real
 from ....paper import Paper, be_level, FEE, SLIP
 from ....maths import H, M
 
 
-class _InstantEntryLog:
-    """Paper.step opens a position unchanged; remove its artificial M15 mark delay."""
+class _ObservedQuoteLog:
+    """Keep observed timing and disclose the displayed liquidity for every fill."""
     def __init__(self, ledger, broker, at, quote):
         self.ledger, self.broker, self.at, self.quote = ledger, broker, at, quote
+        self.used = {"bid":0.,"ask":0.}
 
     def add(self, kind, when, **fields):
         when = self.at if when == self.at+M else when
@@ -20,6 +22,21 @@ class _InstantEntryLog:
             fields["entry_latency_ms"] = self.at-self.broker.position["decision_at"]
             fields["decision_at"] = self.broker.position["decision_at"]
             fields["quote_receipt_id"] = self.quote["receipt_id"]
+        if kind in ("SIM_ENTRY","SIM_FILL"):
+            side = self.broker.position["side"]
+            book_side = "ask" if (side == 1) == (kind == "SIM_ENTRY") else "bid"
+            displayed = self.quote[book_side+"_qty"]
+            remaining = max(0.,displayed-self.used[book_side])
+            qty = fields["qty"]
+            fields["liquidity"] = dict(book_side=book_side,modeled_qty=qty,
+                displayed_qty=displayed,previously_modeled_qty=self.used[book_side],
+                remaining_displayed_qty=remaining,sufficient_at_snapshot=qty <= remaining,
+                status="WITHIN_DISPLAYED_QUANTITY" if qty <= remaining else "INSUFFICIENT_DISPLAYED_QUANTITY",
+                limitation="REST_SNAPSHOT_NO_DEPTH_OR_EXECUTION_GUARANTEE")
+            fields.update(quote_receipt_id=self.quote["receipt_id"],
+                quote_requested_at=self.quote["sent_at"],quote_received_at=self.quote["received_at"],
+                quote_market_timestamp=None,market_timestamp_verified=False)
+            self.used[book_side] += qty
         return self.ledger.add(kind, when, **fields)
 
 
@@ -34,7 +51,7 @@ class QuotePaper(Paper):
         order = deepcopy(plan)
         order["at"] = now
         self.enqueue(order)
-        self.log = _InstantEntryLog(original, self, now, quote)
+        self.log = _ObservedQuoteLog(original, self, now, quote)
         reference = quote["ask"] if order["side"] == 1 else quote["bid"]
         try:
             # Degenerate bar is entry-only. No unseen high/low is supplied.
@@ -56,6 +73,22 @@ class QuotePaper(Paper):
             self._limit(quote["bid"] if plan["side"] == 1 else quote["ask"], now)
 
     def observe(self, quote, atr):
+        original = self.log
+        self.log = _ObservedQuoteLog(original,self,quote["received_at"],quote)
+        try:
+            return self._observe(quote,atr)
+        finally:
+            self.log = original
+
+    def _tighten_stop(self, level, kind, now):
+        p = self.position
+        old = p["stop"]
+        if p["side"]*(level-old) > 0:
+            p["stop"],p["stop_kind"] = level,kind
+            self.log.add("SIM_STOP_UPDATE",now,trade_id=p["id"],old=old,new=level,
+                         effective_at=now,kind_name=kind,never_widened=True)
+
+    def _observe(self, quote, atr):
         now = quote["received_at"]
         p = self.position
         if p:
@@ -75,16 +108,13 @@ class QuotePaper(Paper):
                                  cost_aware_floor=be_level(p["entry"], side, 0.))
             if self.position and now-p["entry_at"] >= 24*H:
                 self._fill(p["left"], reference, "TIMEOUT_24H", now, 0)
-            if self.position and p["tp1"] and atr is not None and math.isfinite(atr) and atr > 0:
-                be = be_level(p["entry"], side, 0.)
-                trail = p["peak"]-1.5*atr if side == 1 else p["trough"]+1.5*atr
-                old = p["stop"]
-                p["stop"] = max(old, be, trail) if side == 1 else min(old, be, trail)
-                if p["stop"] != old:
-                    p["stop_kind"] = "TRAIL_STOP" if side*(trail-be) > 0 else "NET_BE_STOP"
-                    self.log.add("SIM_STOP_UPDATE", now, trade_id=p["id"], old=old,
-                                 new=p["stop"], effective_at=now, kind_name=p["stop_kind"],
-                                 never_widened=True)
+            if self.position and p["tp1"]:
+                # The cost-aware BE floor depends only on the executed entry.
+                self._tighten_stop(be_level(p["entry"],side,0.),"NET_BE_STOP",now)
+                # ATR freshness controls the trail only; it cannot disable BE.
+                if isinstance(atr,Real) and not isinstance(atr,bool) and math.isfinite(atr) and atr > 0:
+                    trail = p["peak"]-1.5*atr if side == 1 else p["trough"]+1.5*atr
+                    self._tighten_stop(trail,"TRAIL_STOP",now)
         reference = quote["bid"] if self.position and self.position["side"] == 1 else quote["ask"]
         self._limit(reference, now)
         self.log.add("SIM_MARK", now, equity=self._equity(reference), cash=self.cash,

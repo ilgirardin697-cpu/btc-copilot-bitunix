@@ -7,10 +7,31 @@ from pathlib import Path
 import re
 import socket
 import sys
+import sysconfig
 import urllib.parse
 
 _installed = False
 SECRET_NAME = re.compile(r"BITUNIX|API.?KEY|SECRET|TOKEN|PASSWORD|CREDENTIAL|PRIVATE.?KEY|AUTHORIZATION",re.I)
+
+
+def python_read_paths():
+    """Interpreter-derived library locations; never trust PYTHONPATH or a whole prefix."""
+    paths = sysconfig.get_paths()
+    base = sysconfig.get_paths(vars=dict(base=sys.base_prefix,platbase=sys.base_exec_prefix,
+        installed_base=sys.base_prefix,installed_platbase=sys.base_exec_prefix,
+        prefix=sys.base_prefix,exec_prefix=sys.base_exec_prefix))
+    modules = {Path(p[k]).resolve() for p in (paths,base) for k in ("stdlib","platstdlib") if p.get(k)}
+    packages = {Path(paths[k]).resolve() for k in ("purelib","platlib") if paths.get(k)}
+    active = {Path(p).resolve() for p in sys.path if p}
+    packages.update(Path(base[k]).resolve() for k in ("purelib","platlib")
+                    if base.get(k) and Path(base[k]).resolve() in active)
+    shared = sysconfig.get_config_var("DESTSHARED")
+    if shared:
+        modules.add(Path(shared).resolve())
+    # Windows venv extensions live in the base DLLs directory, not its Lib.
+    if os.name == "nt":
+        modules.add((Path(sys.base_prefix)/"DLLs").resolve())
+    return modules,packages
 
 
 def check_environment(environ):
@@ -41,7 +62,13 @@ def install(data, manifest=None):
         if hashlib.sha256(path.read_bytes()).hexdigest() != digest:
             raise PermissionError("IMAGE_SOURCE_HASH")
         allowed.add(path)
-    prefix = Path(sys.prefix).resolve()
+    modules,packages = python_read_paths()
+    def library_read(path):
+        if any(path.is_relative_to(p) for p in packages):
+            return True
+        return (path.suffix.lower() in (".py",".pyc",".pyd",".so") and
+                not any(part in ("site-packages","dist-packages") for part in path.parts) and
+                any(path.is_relative_to(p) for p in modules))
     addresses = set()
     original_dns = socket.getaddrinfo
 
@@ -82,7 +109,7 @@ def install(data, manifest=None):
             raise PermissionError("EXECUTORS_AND_CHILD_PROCESSES_DISABLED")
         if event == "open" and not isinstance(args[0],int):
             path = Path(args[0]).resolve()
-            trusted_module = path.suffix in (".py",".pyc",".pyd",".so") and path.is_relative_to(prefix)
+            trusted_module = library_read(path) and path.suffix.lower() in (".py",".pyc",".pyd",".so")
             if any(part in (".git",".ssh",".aws") or part.startswith(".env") for part in path.parts) or (SECRET_NAME.search(path.name) and not trusted_module):
                 raise PermissionError("PRIVATE_CREDENTIAL_FILE_DISABLED")
             write = (isinstance(args[1],str) and any(c in args[1] for c in "wax+")) or bool(args[2] & (os.O_WRONLY|os.O_RDWR|os.O_CREAT|os.O_TRUNC|os.O_APPEND))
@@ -90,7 +117,7 @@ def install(data, manifest=None):
                 raise PermissionError("WRITES_OUTSIDE_PAPER_VOLUME_DISABLED")
             system = str(path).startswith("/etc/ssl/") or str(path) in ("/etc/hosts","/etc/resolv.conf","/etc/nsswitch.conf")
             cached = path.suffix == ".pyc" and any(path.name.startswith(p.stem+".") and path.parent.parent == p.parent for p in allowed)
-            if not (path in allowed or path.is_relative_to(data) or path.is_relative_to(prefix) or system or cached):
+            if not (path in allowed or path.is_relative_to(data) or library_read(path) or system or cached):
                 raise PermissionError("READ_OUTSIDE_ALLOWLIST_DISABLED")
     socket.getaddrinfo = dns
     sys.addaudithook(audit)

@@ -22,6 +22,7 @@ def daily(book, day, generated_at):
         opening = closing = peak = 10000.
         maximum_dd = 0.
         fees = net_closed = 0.
+        insufficient_liquidity = 0
         decisions,rejects,actions = {},{},{}
         active = {}
         marks_at = None
@@ -51,6 +52,7 @@ def daily(book, day, generated_at):
                 actions[kind] = actions.get(kind,0)+1
                 if kind in ("SIM_ENTRY","SIM_FILL"):
                     fees += r["fee"]
+                    insufficient_liquidity += int(r.get("liquidity",{}).get("sufficient_at_snapshot") is False)
                 if kind == "RSI_DECISION":
                     key = r["decision"]
                     decisions[key] = decisions.get(key,0)+1
@@ -61,6 +63,9 @@ def daily(book, day, generated_at):
             marked_net_change=closing-opening,net_closed_trades=net_closed,fees=fees,
             cumulative_marked_drawdown=maximum_dd,closed=closed,open_positions=list(active.values()),
             decisions=decisions,rejection_reasons=rejects,events=actions,last_mark_at=marks_at,
+            insufficient_displayed_liquidity_fills=insufficient_liquidity,
+            liquidity_assumption="SYNTHETIC_FILLS_NO_DEPTH_OR_EXECUTION_GUARANTEE",
+            market_timestamp_verified=False,
             mark_stale=bool(active and (marks_at is None or min(end,generated_at)-marks_at > 60000)),
             quote_path_during_outages="UNKNOWN_NOT_RETROSPECTIVELY_FILLED")
     text = canonical(output).decode()

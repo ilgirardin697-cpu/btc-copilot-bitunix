@@ -50,6 +50,16 @@
     "unit_tests": true,
     "application_capability_probe": true,
     "linux_docker_build": false,
-    "owner_activation_approval": false
+    "owner_activation_approval": false,
+    "storage_retention_capacity": false
+  },
+  "storagePlan": {
+    "stagedSizeMB": 1000,
+    "recommendedSizeMB": 5000,
+    "targetRetentionDays": 90,
+    "measuredQuoteBytesPerDay": 43953684.48,
+    "benchmarkOnly": true,
+    "currentCapacitySufficient": false,
+    "automaticDataDeletion": false
   }
 }

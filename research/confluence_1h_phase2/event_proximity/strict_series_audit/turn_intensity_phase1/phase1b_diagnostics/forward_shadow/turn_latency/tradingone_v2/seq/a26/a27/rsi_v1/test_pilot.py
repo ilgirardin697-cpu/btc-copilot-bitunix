@@ -14,7 +14,7 @@ except ImportError as error:
     raise unittest.SkipTest("Numerical research CI requires NumPy") from error
 
 from ....engine import Ledger
-from ....paper import Paper, FEE, SLIP
+from ....paper import Paper, FEE, SLIP, be_level
 from ....maths import Frame,H,M
 from . import store
 from .broker import QuotePaper
@@ -156,6 +156,54 @@ class Broker(unittest.TestCase):
                     self.assertEqual(actual[name][key] if actual[name] else None,
                                      expected[name][key] if expected[name] else None)
 
+    def test_long_break_even_without_valid_atr_and_trailing_never_widens(self):
+        self._break_even_matrix(1)
+
+    def test_short_break_even_without_valid_atr_and_trailing_never_widens(self):
+        self._break_even_matrix(-1)
+
+    def _break_even_matrix(self, side):
+        for atr in (None,float("nan"),float("inf"),-float("inf"),0.,-1.,"invalid",True):
+            with self.subTest(side=side,atr=atr):
+                ledger = Ledger()
+                b = QuotePaper(ledger)
+                plan = dict(self.plan(),side=side,pivot=95. if side==1 else 105.)
+                b.enter(plan,normalize_quote(quotes(1002,bid=99.9,ask=100.)))
+                entry = b.position["entry"]
+                tp = normalize_quote(quotes(2000,bid=102. if side==1 else 97.9,
+                                             ask=102.1 if side==1 else 98.))
+                b.observe(tp,atr)
+                floor = be_level(entry,side,0.)
+                self.assertTrue(b.position["tp1"])
+                self.assertAlmostEqual(b.position["stop"],floor)
+                updates = [r for r in ledger.rows if r["kind"]=="SIM_STOP_UPDATE"]
+                self.assertEqual(updates[-1]["kind_name"],"NET_BE_STOP")
+                b.observe(normalize_quote(quotes(3000,bid=103. if side==1 else 96.9,
+                                                 ask=103.1 if side==1 else 97.)),.1)
+                tightened = b.position["stop"]
+                self.assertGreater(side*(tightened-floor),0)
+                b.observe(normalize_quote(quotes(4000,bid=104. if side==1 else 95.9,
+                                                 ask=104.1 if side==1 else 96.)),10.)
+                b.observe(normalize_quote(quotes(5000,bid=104.5 if side==1 else 95.4,
+                                                 ask=104.6 if side==1 else 95.5)),atr)
+                self.assertEqual(b.position["stop"],tightened)
+                self.assertTrue(all(side*(r["new"]-r["old"])>0 for r in ledger.rows if r["kind"]=="SIM_STOP_UPDATE"))
+
+    def test_insufficient_displayed_liquidity_is_explicit_for_entry_and_exit(self):
+        ledger = Ledger()
+        b = QuotePaper(ledger)
+        q = normalize_quote(quotes(1002,bid=99.9,ask=100.))
+        q["ask_qty"] = .001
+        b.enter(self.plan(),q)
+        q = normalize_quote(quotes(2000,bid=102.,ask=102.1))
+        q["bid_qty"] = .001
+        b.observe(q,None)
+        fills = [r for r in ledger.rows if r["kind"] in ("SIM_ENTRY","SIM_FILL")]
+        self.assertEqual(len(fills),2)
+        self.assertTrue(all(r["liquidity"]["status"]=="INSUFFICIENT_DISPLAYED_QUANTITY" for r in fills))
+        self.assertTrue(all(r["quote_market_timestamp"] is None and not r["market_timestamp_verified"] for r in fills))
+        self.assertEqual([r["liquidity"]["book_side"] for r in fills],["ask","bid"])
+
 
 class Persistence(unittest.TestCase):
     @classmethod
@@ -225,6 +273,42 @@ class Persistence(unittest.TestCase):
             self.assertFalse(b.active())
             count = b.db.execute("SELECT COUNT(*) FROM events WHERE kind='SIM_REJECTED'").fetchone()[0]
             self.assertEqual(count,3)
+
+    def test_long_be_after_disconnection_persists_without_fresh_atr(self):
+        self._persisted_break_even(1)
+
+    def test_short_be_after_disconnection_persists_without_fresh_atr(self):
+        self._persisted_break_even(-1)
+
+    def _persisted_break_even(self, side):
+        def cross(bars,anchor,length,method):
+            result = force_cross(bars,anchor,length,method)
+            result[2][-1] = side
+            return result
+        with store.Book(self.path) as b:
+            with patch.object(store,"profile_series",side_effect=cross):
+                b.ingest(self.pages,now=self.at+200)
+            b.quote(quotes(self.at+300,bid=109.9 if side==1 else 100.,
+                           ask=110. if side==1 else 100.1),now=self.at+400)
+        # Reconnect with a genuinely new quote. H1 ATR is now stale; no
+        # recovered OHLC is allowed to execute the missing path.
+        later = self.at+2*H
+        q = quotes(later,bid=113. if side==1 else 96.9,ask=113.1 if side==1 else 97.)
+        with store.Book(self.path) as b:
+            b.quote(q,now=later+100)
+            stops = {}
+            for name,a in b.accounts().items():
+                p = a["summary"]["censored_open"]
+                self.assertTrue(p["tp1"])
+                self.assertAlmostEqual(p["stop"],be_level(p["entry"],side,0.))
+                stops[name] = p["stop"]
+            self.assertEqual(b.db.execute("SELECT COUNT(*) FROM events WHERE kind='UNOBSERVED_QUOTE_GAP'").fetchone()[0],3)
+            self.assertEqual(b.db.execute("SELECT COUNT(*) FROM events WHERE kind='SIM_FILL'").fetchone()[0],3)
+        with store.Book(self.path) as b:
+            self.assertEqual(b.quote(q,now=later+100),"DUPLICATE_NOOP")
+            b.quote(quotes(later+5000,bid=q.payload()["bidPrice"],ask=q.payload()["askPrice"]),now=later+5100)
+            self.assertEqual(stops,{name:a["summary"]["censored_open"]["stop"] for name,a in b.accounts().items()})
+            self.assertEqual(b.db.execute("SELECT COUNT(*) FROM events WHERE kind='SIM_FILL'").fetchone()[0],3)
 
     def test_short_outage_recovered_cross_is_not_a_prospective_entry(self):
         with store.Book(self.path) as b:

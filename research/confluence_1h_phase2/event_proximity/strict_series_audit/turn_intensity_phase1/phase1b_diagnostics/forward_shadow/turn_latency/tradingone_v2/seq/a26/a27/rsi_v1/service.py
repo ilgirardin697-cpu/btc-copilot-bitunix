@@ -12,6 +12,21 @@ QUOTE_POLL_SECONDS = 5
 CLOCK_POLL_SECONDS = 60
 
 
+def resource_snapshot(book):
+    database = Path(book.db.execute("PRAGMA database_list").fetchone()[2])
+    sizes = {suffix or "main":Path(str(database)+suffix).stat().st_size
+             if Path(str(database)+suffix).exists() else 0 for suffix in ("","-wal","-shm",".lease")}
+    try:
+        import resource
+        peak_rss = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss*1024
+    except ImportError:
+        peak_rss = None
+    return dict(sqlite_bytes=sizes,sqlite_total_bytes=sum(sizes.values()),
+        process_cpu_seconds=time.process_time(),peak_rss_bytes_linux=peak_rss,
+        events=book.db.execute("SELECT COUNT(*) FROM events").fetchone()[0],
+        receipts=book.db.execute("SELECT COUNT(*) FROM receipts").fetchone()[0])
+
+
 def bootstrap(book, client):
     stamp,clock_receipt = client.server_time()
     cutoff = stamp//M*M
@@ -61,6 +76,7 @@ def run(data, cycles=0):
     client = Client()
     data.mkdir(parents=True,exist_ok=True)
     last_refresh = last_report = 0.
+    previous_metrics = None
     with Book(data/"igod-paper-v1.sqlite") as book:
         count = 0
         while cycles == 0 or count < cycles:
@@ -81,6 +97,13 @@ def run(data, cycles=0):
                             closed=len(r["closed"]),decisions=r["decisions"],
                             rejections=r["rejection_reasons"]) for name,r in latest["profiles"].items()})),flush=True)
                     last_report = started
+                    metrics = resource_snapshot(book)
+                    if previous_metrics:
+                        elapsed = started-previous_metrics["at"]
+                        metrics["mean_process_vcpu"] = (metrics["process_cpu_seconds"]-previous_metrics["cpu"])/elapsed
+                        metrics["sqlite_growth_bytes_per_day"] = (metrics["sqlite_total_bytes"]-previous_metrics["bytes"])*86400/elapsed
+                    previous_metrics = dict(at=started,cpu=metrics["process_cpu_seconds"],bytes=metrics["sqlite_total_bytes"])
+                    print(json.dumps(dict(status="PAPER_RESOURCE_METRICS",**metrics)),flush=True)
                 print(json.dumps(dict(status="PAPER_RUNNING",trade_authority="NONE",
                     real_execution=False,armed=book.runtime is not None,received_at=client.clock())),flush=True)
             except (SourceError,OSError) as exc:

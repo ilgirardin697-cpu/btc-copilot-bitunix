@@ -13,12 +13,13 @@
   "trade_authority": "NONE",
   "platform": "win32",
   "python": "3.12.12",
+  "source_files_verified": 42,
+  "verification_files_verified": 2,
+  "source_zip_reproducibility": "TWO_EXPORTS_BYTE_IDENTICAL",
+  "source_archive_sha256": "c0ad1b98b6fc4c94c278b3485731d27ccb621826fd374b9e1af6498b7205ff94",
+  "source_manifest_sha256": "ba2605f7bec24eedfabebe70af24572d5efebe13b5d03107f601ca4cdd572d55",
   "credential_environment": "REFUSED_WITHOUT_VALUE_DISCLOSURE",
   "worker_armed": false,
   "public_requests_made": 0,
-  "docker_linux_build": "PENDING_NO_LOCAL_DOCKER",
-  "source_files_verified": 42,
-  "source_zip_reproducibility": "TWO_EXPORTS_BYTE_IDENTICAL",
-  "source_archive_sha256": "99a8b681bdc7e04167e4109f45a35ca2382fe63eefc36c536e78f27a9a777069",
-  "source_manifest_sha256": "b008e3caa4fb3af5df599c919f427c9f5e7d489af955a053a26c200c57e1c2ba"
+  "docker_linux_python312": "NOT_EXECUTED_NO_DOCKER_OR_WSL"
 }

@@ -35,6 +35,11 @@ limitados a fuentes permitidas, biblioteca Python, certificados y volumen.
 El lanzador usa root únicamente para dar al UID10001 la carpeta de su volumen
 nuevo; baja a UID/GID10001 antes de cargar el trabajador y de acceder a red.
 No hay endpoint público ni servidor de órdenes.
+La biblioteca Python se resuelve mediante sysconfig y sys.base_prefix:
+stdlib/platstdlib, extensiones y paquetes instalados activos. No se habilita
+el prefijo completo del intérprete o del venv, PYTHONPATH ni carpetas arbitrarias.
+La prueba crea un venv real y permite importar la stdlib externa mientras
+sigue denegando un archivo ajeno situado dentro del propio venv.
 
 La prueba del paquete exportado en un proceso aislado bloquea operaciones
 privadas antes de I/O y carga 300 velas con los módulos/configuraciones reales.
@@ -66,6 +71,10 @@ docker run --rm --network none igod-paper-trader:review --isolation-check
 
 El segundo comando sólo comprueba aislamiento y cálculos; no arma cuentas ni
 consulta precios. El build ya incluye una comprobación equivalente obligatoria.
+Además, una etapa verification ejecuta las 39 pruebas específicas en Python
+3.12 y NumPy2.3.5. La etapa runtime depende de su marcador de éxito, por lo que
+BuildKit no puede omitirla. Los dos archivos de pruebas y su localizador .git
+vacío sólo existen en esa etapa desechada: no se copian al runtime.
 
 La reproducibilidad comprobada es la del ZIP de fuentes: dos exportaciones
 son idénticas byte a byte. La imagen Linux aún no se ha construido. El tag
@@ -124,5 +133,13 @@ El GB inicial es capacidad de piloto, no una garantía de conservación
 indefinida: conservar cotizaciones y tres journals cada cinco segundos puede
 acumular decenas de MB al día mientras haya exposición. Medir su crecimiento
 y ampliar exclusivamente este volumen antes de agotar su capacidad.
+La medición de 2.000 cotizaciones con tres cuentas expuestas dio 2.543,616
+bytes/cotización: unos 44MB/día a cinco segundos, y menos de 23 días por GB
+antes de márgenes. Otra muestra de 500 dio 43,88MB/día y pico working set
+Windows de 93,2MB. No son mediciones Linux ni resultados económicos.
+La propuesta de retención es 5GB para unos 90 días con margen; el volumen
+pendiente sigue siendo de 1GB. Su dimensionamiento es un gate previo a activar.
+Los costes de almacenamiento de 5GB serían hasta 0,75USD/mes frente a 0,15USD
+por 1GB, con las tarifas indicadas. No se cambió ningún volumen en Railway.
 
 PAPER ONLY. TRADE AUTHORITY NONE. REAL EXECUTION DISABLED. NO ACTIVACIÓN.

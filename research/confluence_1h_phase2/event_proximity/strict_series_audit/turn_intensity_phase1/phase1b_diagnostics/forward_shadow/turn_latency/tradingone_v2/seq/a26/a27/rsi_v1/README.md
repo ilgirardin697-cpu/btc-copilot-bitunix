@@ -20,6 +20,8 @@ vacío y el volumen; no hay código conectado ni instancia activa.
   La entrada se hace con un punto de precio; no se aporta un high/low futuro.
 - SL, TP1 1% al 50%, BE con costes, trailing 1,5 ATR y timeout 24h conservan
   sus parámetros. Se gestionan con cotizaciones recibidas, no velas recuperadas.
+  El BE se aplica tras el parcial independientemente del ATR. El ATR válido
+  sólo habilita el trailing. Ninguna actualización puede aflojar el stop.
 - Tras una desconexión, el primer precio nuevo puede producir una salida con
   gap. La trayectoria no observada queda como desconocida. Las señales
   recuperadas se registran y rechazan para una entrada prospectiva.
@@ -33,6 +35,11 @@ intervalo solicitud/recepción de nuestro servidor. Son fills virtuales
 modelados sobre bid/ask observado, no fills reales ni profundidad garantizada.
 El spread observado se añade al slippage original. No se presenta el nuevo
 modo como idéntico al replay de opens M15.
+Cada entrada y fill de salida conserva cantidad modelada, lado del libro,
+cantidad visible, cantidad ya modelada en esa cotización y suficiencia del
+saldo visible. Una insuficiencia se etiqueta expresamente y aparece en el
+resumen diario. No se presupone profundidad adicional ni ejecución garantizada;
+no se introduce un filtro de liquidez retrospectivo.
 
 Los controles técnicos se fijaron antes de operar: antigüedad de señal H1
 menor a 15 minutos; primera cotización solicitada después de la decisión,
@@ -83,6 +90,9 @@ posiciones abiertas/cerradas, equity neta, cambio neto del día, neto de trades
 cerrados, costes, drawdown, decisiones y motivos de rechazo. Un día previo al
 arranque se etiqueta NOT_ARMED; se indican día parcial, marks obsoletos y
 errores de fuente. No se envían mensajes Telegram.
+El proceso emite además métricas horarias del tamaño de SQLite/WAL, crecimiento,
+CPU y pico RSS de Linux. Las mediciones sintéticas locales se conservan en
+RESOURCES.json y RESOURCE_RSS.json; no sustituyen las mediciones de Railway.
 
 ## Operaciones de preparación
 

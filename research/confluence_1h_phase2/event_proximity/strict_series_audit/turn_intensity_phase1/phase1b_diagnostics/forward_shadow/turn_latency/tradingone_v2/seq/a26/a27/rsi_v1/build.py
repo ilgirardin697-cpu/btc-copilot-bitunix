@@ -69,8 +69,11 @@ def prepare(out):
     out.mkdir(parents=True,exist_ok=False)
     files = closure()
     sources = {p.relative_to(ROOT).as_posix():p.read_bytes() for p in files}
+    checks = {p.relative_to(ROOT).as_posix():p.read_bytes()
+              for p in (HERE/"test_pilot.py",HERE/"test_isolation.py")}
     manifest = dict(schema=1,trade_authority="NONE",real_execution=False,
-                    files={n:hashlib.sha256(v).hexdigest() for n,v in sources.items()})
+                    files={n:hashlib.sha256(v).hexdigest() for n,v in sources.items()},
+                    verification_files={n:hashlib.sha256(v).hexdigest() for n,v in checks.items()})
     target = HERE/"source_manifest.json"
     target.write_text(json.dumps(manifest,indent=2)+"\n",encoding="utf-8",newline="\n")
     for name,data in sources.items():
@@ -78,8 +81,10 @@ def prepare(out):
         dest.parent.mkdir(parents=True,exist_ok=True)
         dest.write_bytes(data)
     (out/"source_manifest.json").write_bytes(target.read_bytes())
+    for name,data in checks.items():
+        (out/name).write_bytes(data)
     # No COPY ., .env, .git, credentials, production modules, or whole research folders.
-    docker = ["FROM python:3.12-slim-bookworm AS runtime",
+    docker = ["FROM python:3.12-slim-bookworm AS base",
               "WORKDIR /app",
               "RUN pip install --no-cache-dir numpy==2.3.5",
               "ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1",
@@ -89,6 +94,22 @@ def prepare(out):
     rel = HERE.relative_to(ROOT).as_posix()
     docker.append("COPY "+json.dumps([rel+"/source_manifest.json","/app/source_manifest.json"]))
     docker.append("RUN python -I /app/"+rel+"/launch.py --isolation-check > /tmp/igod-isolation.json")
+    docker.append("FROM base AS verification")
+    for name in checks:
+        docker.append("COPY "+json.dumps([name,"/app/"+name]))
+    verify = ("import hashlib,json,pathlib,sys,unittest; root=pathlib.Path('/app'); "
+        "m=json.loads((root/'source_manifest.json').read_text()); "
+        "assert all(hashlib.sha256((root/n).read_bytes()).hexdigest()==h for n,h in m['verification_files'].items()); "
+        "(root/'.git').touch(); "
+        "s=unittest.defaultTestLoader.loadTestsFromNames("+repr([MODULE+".test_pilot",MODULE+".test_isolation"])+"); "
+        "r=unittest.TextTestRunner(verbosity=2).run(s); "
+        "sys.exit(1) if not r.wasSuccessful() else None; "
+        "pathlib.Path('/tmp/igod-unit-tests.json').write_text(json.dumps(dict(tests=r.testsRun,success=True,python=sys.version,market_results=False)))")
+    docker.append("RUN "+json.dumps(["python","-c",verify]))
+    docker.append("FROM base AS runtime")
+    # This dependency forces BuildKit to execute verification; tests and its
+    # empty .git locator exist only in the discarded verification stage.
+    docker.append("COPY --from=verification /tmp/igod-unit-tests.json /tmp/igod-unit-tests.json")
     docker += ["ENTRYPOINT "+json.dumps(["python","-I","/app/"+rel+"/launch.py"])]
     (HERE/"Dockerfile").write_text("\n".join(docker)+"\n",encoding="utf-8",newline="\n")
     (out/"Dockerfile").write_bytes((HERE/"Dockerfile").read_bytes())
@@ -102,11 +123,11 @@ def prepare(out):
     ignore = ["**"]
     for parent in sorted(parents,key=lambda n:(n.count("/"),n)):
         ignore += ["!"+parent,parent+"/**"]
-    ignore += ["!"+name for name in sources]+["!"+rel+"/source_manifest.json"]
+    ignore += ["!"+name for name in list(sources)+list(checks)]+["!"+rel+"/source_manifest.json"]
     (HERE/"Dockerfile.dockerignore").write_text("\n".join(ignore)+"\n",encoding="utf-8",newline="\n")
     (out/".dockerignore").write_bytes((HERE/"Dockerfile.dockerignore").read_bytes())
     with zipfile.ZipFile(out/"allowlisted-source.zip","x",compression=zipfile.ZIP_DEFLATED) as z:
-        bundle = dict(sources)
+        bundle = dict(sources,**checks)
         bundle.update({"source_manifest.json":target.read_bytes(),
                        rel+"/source_manifest.json":target.read_bytes(),
                        "Dockerfile":(out/"Dockerfile").read_bytes(),
@@ -116,7 +137,7 @@ def prepare(out):
             info.compress_type = zipfile.ZIP_DEFLATED
             info.external_attr = 0o100644 << 16
             z.writestr(info,data)
-    return dict(files=len(sources),forbidden_execution_modules=0,
+    return dict(files=len(sources),verification_files=len(checks),forbidden_execution_modules=0,
                 credentials_in_image=0,manifest_sha256=hashlib.sha256(target.read_bytes()).hexdigest(),
                 docker_daemon_test="PENDING_NO_LOCAL_DOCKER",source_directory=str(out))
 

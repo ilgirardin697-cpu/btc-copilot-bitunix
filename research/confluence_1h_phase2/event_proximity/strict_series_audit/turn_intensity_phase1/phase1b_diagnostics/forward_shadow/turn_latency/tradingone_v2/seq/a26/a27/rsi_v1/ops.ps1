@@ -16,7 +16,7 @@ $PaperModule='research.confluence_1h_phase2.event_proximity.strict_series_audit.
 Push-Location -LiteralPath $RepoRoot
 try {
   switch($Action) {
-    'Verify' { & python -m unittest ($PaperModule+'.test_pilot') -v }
+    'Verify' { & python -m unittest ($PaperModule+'.test_pilot') ($PaperModule+'.test_isolation') -v }
     'Publish' {
       $branch=(& git -c "safe.directory=$RepoRoot" branch --show-current).Trim()
       if($branch -ne 'igod-sequential-market-shadow') { throw 'Wrong branch; publication stopped' }
