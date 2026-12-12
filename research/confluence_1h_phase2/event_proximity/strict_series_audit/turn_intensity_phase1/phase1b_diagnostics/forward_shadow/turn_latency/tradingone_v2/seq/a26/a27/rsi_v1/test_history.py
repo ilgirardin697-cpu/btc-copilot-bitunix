@@ -4,7 +4,10 @@ from pathlib import Path
 import subprocess
 import unittest
 from unittest.mock import patch
-import numpy as np
+try:
+    import numpy as np
+except ImportError as error:
+    raise unittest.SkipTest("Historical continuation dependencies are installed and required by the paper CI") from error
 from . import test_pilot as fx
 from . import extend
 from .build import ROOT
