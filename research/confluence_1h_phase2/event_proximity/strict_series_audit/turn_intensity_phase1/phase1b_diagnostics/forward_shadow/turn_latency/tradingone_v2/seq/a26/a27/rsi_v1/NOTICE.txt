@@ -1,0 +1,26 @@
+I-GOD Paper Trader -- private, noncommercial paper research only.
+PAPER ONLY. TRADE AUTHORITY NONE. REAL EXECUTION DISABLED.
+
+The image includes only the explicitly hashed runtime closure, its fixed
+configuration and original source material required by source-hash validation.
+It does not include credentials, datasets, Guardian, V8 or order executors.
+No general proprietary/MIT/Apache licence is asserted for this aggregate.
+
+Original sources are retained byte-for-byte, with their notices:
+- ML RSI: BackQuant, Mozilla Public License2.0, https://mozilla.org/MPL/2.0/
+- BBWP and Koncorde: MPL2.0 as declared in the corresponding .pine files.
+- Trend Speed Analyzer and its Python translation: Zeiierman,
+  CC BY-NC-SA4.0, https://creativecommons.org/licenses/by-nc-sa/4.0/
+  The Python translation is an adaptation for offline/noncommercial research.
+- AO and ADX source files contain no explicit redistribution licence header.
+  Their presence in the existing repository does not establish such rights.
+  Do not make this image public or use it commercially on that assumption.
+
+Exact source hashes are in source_manifest.json and the original profile
+source_manifest.json. Sources/configuration and changes are available in the
+owning repository and the matching verified release bundle. Recipients retain
+the rights granted by each upstream licence. This notice adds no licence
+restrictions to those upstream rights.
+
+Python and NumPy remain under their respective upstream licences. NumPy's
+installed dist-info retains its licence files in the image.

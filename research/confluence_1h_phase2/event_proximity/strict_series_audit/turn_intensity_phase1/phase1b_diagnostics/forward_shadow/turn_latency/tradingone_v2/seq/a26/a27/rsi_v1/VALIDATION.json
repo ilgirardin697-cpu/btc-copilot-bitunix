@@ -25,9 +25,14 @@
     "per-fill displayed liquidity and absent market timestamp",
     "hourly SQLite/CPU/Linux RSS telemetry"
   ],
-  "linux_python312_docker_build": "PENDING_NO_DOCKER_OR_WSL",
-  "github_publication": "BLOCKED_READ_ONLY_AND_GIT_HTTPS",
+  "linux_python312_docker_build": "PENDING_GITHUB_ACTIONS",
+  "github_publication": "WRITE_PERMISSION_VERIFIED_API_OBJECT_TRANSFER_PREPARED",
   "december_market_data": "PENDING_PUBLIC_SOCKET_WINERROR_10013",
   "prospective_market_results": 0,
-  "railway_activated": false
+  "railway_activated": false,
+  "storage_checks": {
+    "tests": 12,
+    "result": "PASS",
+    "log_sha256": "6013fb1f3b45f3bc6ac40ae88e173cbb7d8da0a21970a700b9fb844a03cb4684"
+  }
 }

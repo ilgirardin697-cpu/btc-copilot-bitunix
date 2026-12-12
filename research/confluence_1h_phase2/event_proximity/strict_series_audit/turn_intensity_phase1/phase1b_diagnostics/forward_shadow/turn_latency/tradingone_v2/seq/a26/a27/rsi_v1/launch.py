@@ -61,6 +61,22 @@ def main():
         original.Frame(bars,"1h",300*3600000)
         print(json.dumps(dict(checks=checks,pure_indicator_smoke=300,real_execution=False,trade_authority="NONE")))
         return
+    if "--public-data-check" in sys.argv:
+        public = importlib.import_module(MODULE+".public")
+        client = public.Client()
+        stamp,clock_receipt = client.server_time()
+        quote_receipt = client.quote()
+        quote = public.normalize_quote(quote_receipt)
+        data.mkdir(parents=True,exist_ok=True)
+        (data/"clock.json").write_bytes(clock_receipt.raw)
+        (data/"quote.json").write_bytes(quote_receipt.raw)
+        proof = dict(status="PUBLIC_DATA_DIAGNOSTIC_ONLY",server_time=stamp,
+            clock=clock_receipt.metadata(),quote=quote_receipt.metadata(),
+            market_timestamp_verified=False,bid=quote["bid"],ask=quote["ask"],
+            accounts_armed=0,real_execution=False,trade_authority="NONE")
+        (data/"public-check.json").write_text(json.dumps(proof,indent=2)+"\n",encoding="utf-8")
+        print(json.dumps(proof),flush=True)
+        return
     service = importlib.import_module(MODULE+".service")
     service.run(data)
 

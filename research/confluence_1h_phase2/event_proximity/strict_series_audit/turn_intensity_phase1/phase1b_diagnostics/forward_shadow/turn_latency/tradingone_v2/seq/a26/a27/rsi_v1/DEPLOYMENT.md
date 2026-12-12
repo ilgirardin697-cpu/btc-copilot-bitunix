@@ -1,5 +1,14 @@
 # Piloto Railway — preparado, NO activado
 
+Actualización confirmada12/12: se mantiene1GB, tres perfiles y cinco segundos.
+La política vigente es STORAGE.md: gzip verificado de quotes antiguos,
+alertas70/85%, reserva64MiB y pausa enclavada92%. No se amplía el volumen.
+GitHub ha confirmado push:true. La validación Linux y el traslado de objetos
+Git se ejecutan en una rama auxiliar de Actions; PR58 conserva sus SHA.
+La imagen se publicará privada por las licencias y fuentes incluidas. Su pull
+requiere una credencial sólo-lectura en la configuración de registro del nuevo
+servicio, fuera del entorno del contenedor. Nunca se solicitan claves Bitunix.
+
 Proyecto victorious-energy: 6c6bb439-74e8-44f8-9af8-3777e38ada89.
 Entorno existente production: 16363ee1-7337-4d0f-a168-63a88d00dbe8.
 
@@ -50,7 +59,7 @@ piloto si falla, si aparecen credenciales o si faltan verificaciones.
 
 ## Imagen y configuración
 
-Se prepara una **imagen pública fijada por digest**, creada a partir del
+Se prepara una **imagen privada fijada por digest**, creada a partir del
 contexto cerrado exportado. No se conecta automáticamente este monorepo a la
 rama de producción. Esto evita heredar el railway.json raíz, cuyo startCommand
 es live_auto.py, y evita desplegar automáticamente al modificar otras ramas.
@@ -81,7 +90,7 @@ son idénticas byte a byte. La imagen Linux aún no se ha construido. El tag
 base del Dockerfile debe resolverse y registrarse por digest en el build
 revisado; tampoco se presenta como verificada la igualdad binaria de imágenes.
 
-Tras aprobar el build, publicar la imagen en un registro público y conservar
+Tras aprobar el build, publicar la imagen en un registro privado y conservar
 su digest exacto. Las credenciales de publicación del registro pertenecen al
 operador y no se pasan al contenedor. No se ha publicado una imagen en esta fase.
 
@@ -97,7 +106,8 @@ operador y no se pasan al contenedor. No se ha publicado una imagen en esta fase
 6. Aplicar desiredServiceUpdate de deployment.json al nuevo ID: Europa,
    una réplica, sleep false, restart ALWAYS, overlap0, 0,5GB RAM/0,5vCPU.
    Ningún otro servicio puede aparecer en las llamadas.
-7. Conectar, de forma pendiente, la imagen pública por digest validado;
+7. Configurar el pull privado sólo en el servicio nuevo y conectar,
+   de forma pendiente, la imagen por digest validado;
    revisar variables del nuevo servicio, montajes y cambios. No añadir keys.
 8. Con autorización de activación ya concedida, confirmar ese despliegue.
    Verificar UID, acceso público a datos, ausencia de credenciales, tres cuentas
@@ -137,9 +147,9 @@ La medición de 2.000 cotizaciones con tres cuentas expuestas dio 2.543,616
 bytes/cotización: unos 44MB/día a cinco segundos, y menos de 23 días por GB
 antes de márgenes. Otra muestra de 500 dio 43,88MB/día y pico working set
 Windows de 93,2MB. No son mediciones Linux ni resultados económicos.
-La propuesta de retención es 5GB para unos 90 días con margen; el volumen
-pendiente sigue siendo de 1GB. Su dimensionamiento es un gate previo a activar.
-Los costes de almacenamiento de 5GB serían hasta 0,75USD/mes frente a 0,15USD
-por 1GB, con las tarifas indicadas. No se cambió ningún volumen en Railway.
+Se mantiene1GB por decisión expresa. El archivado reduce respuestas en caliente;
+los diarios y los gzip conservados siguen creciendo. Las alertas y la pausa
+protegen la información; no se promete retención infinita. No se cambió ningún
+volumen en Railway. El coste nominal de almacenamiento sigue hasta0,15USD/mes.
 
 PAPER ONLY. TRADE AUTHORITY NONE. REAL EXECUTION DISABLED. NO ACTIVACIÓN.

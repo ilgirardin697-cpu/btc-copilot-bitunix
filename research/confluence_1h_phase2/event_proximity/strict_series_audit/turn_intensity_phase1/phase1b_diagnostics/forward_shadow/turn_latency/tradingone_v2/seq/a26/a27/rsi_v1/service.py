@@ -7,6 +7,7 @@ import time
 from .public import Client,H,M,SourceError
 from .store import Book
 from .reports import write_reports
+from .storage import StorageGuard
 
 QUOTE_POLL_SECONDS = 5
 CLOCK_POLL_SECONDS = 60
@@ -22,6 +23,7 @@ def resource_snapshot(book):
     except ImportError:
         peak_rss = None
     return dict(sqlite_bytes=sizes,sqlite_total_bytes=sum(sizes.values()),
+        archived_quote_files=sum(p.stat().st_size for p in (database.parent/"archives").glob("*.jsonl.gz")),
         process_cpu_seconds=time.process_time(),peak_rss_bytes_linux=peak_rss,
         events=book.db.execute("SELECT COUNT(*) FROM events").fetchone()[0],
         receipts=book.db.execute("SELECT COUNT(*) FROM receipts").fetchone()[0])
@@ -75,12 +77,20 @@ def run(data, cycles=0):
     install(data)
     client = Client()
     data.mkdir(parents=True,exist_ok=True)
+    guard = StorageGuard(data)
+    if guard.check()["stopped"]:
+        _preservation_pause(guard,cycles)
+        return
     last_refresh = last_report = 0.
     previous_metrics = None
     with Book(data/"igod-paper-v1.sqlite") as book:
         count = 0
         while cycles == 0 or count < cycles:
             started = time.monotonic()
+            if guard.check(book)["stopped"]:
+                guard.close()
+                break
+            guard.archive(data/"igod-paper-v1.sqlite",client.clock())
             refresh = started-last_refresh >= CLOCK_POLL_SECONDS
             try:
                 cycle(book,client,refresh)
@@ -114,6 +124,19 @@ def run(data, cycles=0):
             count += 1
             if cycles == 0 or count < cycles:
                 time.sleep(max(.1,QUOTE_POLL_SECONDS-(time.monotonic()-started)))
+    guard.close()
+    if guard.stop_file.exists():
+        _preservation_pause(guard,cycles)
+
+
+def _preservation_pause(guard, cycles):
+    # Keep the container alive without HTTP or DB writes. A restart alone cannot
+    # erase a preservation stop; operator review/acknowledgement is required.
+    print(json.dumps(dict(status="STORAGE_STOP_LATCHED",real_execution=False,
+        action="REVIEW_STORAGE_AND_CHECKPOINT_BEFORE_MANUAL_RESUME")),flush=True)
+    if cycles == 0:
+        while True:
+            time.sleep(60)
 
 
 if __name__ == "__main__":

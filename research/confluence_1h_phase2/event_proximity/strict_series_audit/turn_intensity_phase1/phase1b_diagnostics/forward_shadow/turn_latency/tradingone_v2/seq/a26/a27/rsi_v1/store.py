@@ -15,6 +15,7 @@ from ..rsi_v0.rsi_paper import PROFILES, profile_series, plan_for_signal, num
 from .broker import QuotePaper
 from .public import normalize_bars, normalize_quote, SourceError, Receipt
 from .pivots import advance
+from . import archive as custody
 from research.confluence_1h import indicators
 from research.confluence_1h_phase2.event_proximity.strict_series_audit.turn_intensity_phase1.phase1b_diagnostics.forward_shadow.swing_capture import simulator
 
@@ -26,7 +27,7 @@ def code_hash():
     here = Path(__file__).resolve().parent
     seq = here.parents[2]
     paths = [here/(name+".py") for name in
-             ("__init__","public","broker","pivots","store","reports","service","safety")]
+             ("__init__","public","broker","pivots","store","reports","service","safety","archive","storage")]
     paths += [seq/"paper.py", seq/"maths.py", seq/"engine.py",
               seq/"a26/a27/audit.py", seq/"a26/a27/rsi_v0/rsi_paper.py"]
     paths += [seq.parent/"profile.py",seq.parent/"profile.json",seq.parent/"source_manifest.json",
@@ -89,6 +90,8 @@ class SQLLedger:
 
 class Book:
     def __init__(self, path, clock=None):
+        self.path = Path(path).resolve()
+        self.archive_folder = self.path.parent/"archives"
         self.clock = clock or (lambda: time.time_ns()//1000000)
         self.identity = code_hash()
         self._hcache = None
@@ -118,6 +121,7 @@ CREATE INDEX IF NOT EXISTS events_kind_time ON events(profile,kind,at);
 CREATE TABLE IF NOT EXISTS health (id INTEGER PRIMARY KEY, at INTEGER NOT NULL, code TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS reports (day TEXT PRIMARY KEY, payload TEXT NOT NULL, digest TEXT NOT NULL);
 """)
+        custody.schema(self.db)
         try:
             if self.db.execute("PRAGMA quick_check").fetchone()[0] != "ok":
                 raise ValueError("SQLITE_INTEGRITY")
@@ -173,6 +177,13 @@ CREATE TABLE IF NOT EXISTS reports (day TEXT PRIMARY KEY, payload TEXT NOT NULL,
             receipt = Receipt(meta["url"],meta["sent_at_ms"],meta["received_at_ms"],raw,meta["status"])
             if hashlib.sha256(raw).hexdigest() != meta["sha256"] or receipt.id != rid:
                 raise ValueError("RAW_RECEIPT_CORRUPT")
+        custody.verify(self.db,self.archive_folder)
+        missing = self.db.execute("""SELECT 1 FROM events e
+            LEFT JOIN receipts r ON r.id=json_extract(e.payload,'$.source_receipt_id')
+            LEFT JOIN archived_quotes a ON a.id=json_extract(e.payload,'$.source_receipt_id')
+            WHERE json_extract(e.payload,'$.source_receipt_id') IS NOT NULL AND r.id IS NULL AND a.id IS NULL LIMIT 1""").fetchone()
+        if missing:
+            raise ValueError("EVENT_SOURCE_RECEIPT_MISSING")
         previous,normalized = None,None
         query = "SELECT t,payload,receipt FROM bars ORDER BY receipt,t"
         for t,payload,rid in self.db.execute(query):
@@ -191,12 +202,24 @@ CREATE TABLE IF NOT EXISTS reports (day TEXT PRIMARY KEY, payload TEXT NOT NULL,
     def _receipt(self, receipt):
         metadata = canonical(receipt.metadata()).decode()
         existing = self.db.execute("SELECT metadata,raw FROM receipts WHERE id=?",(receipt.id,)).fetchone()
+        if existing is None:
+            existing = custody.get(self.db,self.archive_folder,receipt.id)
         if existing:
             if existing != (metadata,receipt.raw):
                 raise ValueError("RECEIPT_CONFLICT")
             return False
         self.db.execute("INSERT INTO receipts VALUES (?,?,?)",(receipt.id,metadata,receipt.raw))
         return True
+
+    def receipt(self, rid):
+        """Read exact original bytes from hot SQLite or verified compressed custody."""
+        row = self.db.execute("SELECT metadata,raw FROM receipts WHERE id=?",(rid,)).fetchone()
+        if row is None:
+            row = custody.get(self.db,self.archive_folder,rid)
+        if row is None:
+            return None
+        meta = json.loads(row[0])
+        return Receipt(meta["url"],meta["sent_at_ms"],meta["received_at_ms"],row[1],meta["status"])
 
     def _insert_bars(self, receipts):
         for receipt in receipts:

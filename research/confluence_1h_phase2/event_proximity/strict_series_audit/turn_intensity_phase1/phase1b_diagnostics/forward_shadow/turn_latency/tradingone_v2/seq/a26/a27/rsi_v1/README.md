@@ -1,5 +1,12 @@
 # I-GOD Paper Trader continuo — prospectivo, separado del replay
 
+12/12: política de1GB confirmada en STORAGE.md. El archivado gzip es verificado
+antes de retirar originales; todos los diarios y las velas siguen en SQLite.
+GitHub dispone de escritura. ci.yml es una plantilla de la rama auxiliar de
+Actions para transferir los commits auditados sin reescribirlos y validar
+Linux/Python3.12, datos de diciembre e imagen privada. Nunca activa Railway.
+NOTICE.txt conserva licencias y atribuciones; no se publica una imagen abierta.
+
 Tres cuentas: LOW27_ALMA4, LOW29_EMA4 y LOW27_SMA4, 10.000 USDT virtuales
 cada una. No se selecciona ganador. El replay y la evidencia f19aa1c siguen
 intactos. Guardian, V8, indicadores operativos, PR53/54 y Divergence

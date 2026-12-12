@@ -36,30 +36,35 @@
     "staged": true
   },
   "source": {
-    "type": "PUBLIC_DOCKER_IMAGE_BY_DIGEST",
-    "image": "PENDING_LINUX_BUILD_AND_REVIEW",
-    "automatic_repository_deploys": false
+    "type": "PRIVATE_GHCR_IMAGE_BY_DIGEST",
+    "image": "PENDING_VERIFIED_GITHUB_ACTIONS_IMAGE",
+    "automatic_repository_deploys": false,
+    "registryPullCredentials": "CONTROL_PLANE_ONLY_OPERATOR_SETUP"
   },
   "privateVariables": [],
   "sharedVariableReferences": [],
   "publicDomains": [],
   "existingResourcesMayChange": false,
   "gates": {
-    "github_write": false,
+    "github_write": true,
     "december_data_acquired": false,
     "unit_tests": true,
     "application_capability_probe": true,
     "linux_docker_build": false,
     "owner_activation_approval": false,
-    "storage_retention_capacity": false
+    "storage_policy_1GB": true
   },
   "storagePlan": {
     "stagedSizeMB": 1000,
-    "recommendedSizeMB": 5000,
-    "targetRetentionDays": 90,
-    "measuredQuoteBytesPerDay": 43953684.48,
-    "benchmarkOnly": true,
-    "currentCapacitySufficient": false,
-    "automaticDataDeletion": false
+    "confirmedCapacityBytes": 1000000000,
+    "alertsPercent": [
+      70,
+      85
+    ],
+    "pausePercent": 92,
+    "reserveBytes": 67108864,
+    "quoteArchiveAgeHours": 48,
+    "journalsRetained": true,
+    "automaticArchiveDeletion": false
   }
 }

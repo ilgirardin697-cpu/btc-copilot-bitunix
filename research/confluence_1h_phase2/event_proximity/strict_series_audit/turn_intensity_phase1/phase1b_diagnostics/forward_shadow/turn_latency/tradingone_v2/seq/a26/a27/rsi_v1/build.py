@@ -11,7 +11,7 @@ HERE = Path(__file__).resolve().parent
 MODULE = __package__
 ROOT = next(p for p in HERE.parents if (p/".git").exists())
 FORBIDDEN = ("guardian","live_auto","v8_executor","bitunix","ccxt","trade_guardian","dotenv","telegram")
-RUNTIME = ("__init__","public","broker","pivots","store","reports","service","safety","launch")
+RUNTIME = ("__init__","public","broker","pivots","store","reports","service","safety","launch","archive","storage")
 
 
 def module_file(name):
@@ -62,7 +62,8 @@ def closure():
     paths.update((tv2_root/"profile.json",tv2_root/"source_manifest.json"))
     declared = json.loads((tv2_root/"source_manifest.json").read_text("utf-8"))
     paths.update(tv2_root/"sources"/(name+".pine") for name in declared)
-    return sorted(paths)
+    paths.add(HERE/"NOTICE.txt")
+    return sorted(paths,key=lambda p:p.relative_to(ROOT).as_posix())
 
 
 def prepare(out):
@@ -70,7 +71,7 @@ def prepare(out):
     files = closure()
     sources = {p.relative_to(ROOT).as_posix():p.read_bytes() for p in files}
     checks = {p.relative_to(ROOT).as_posix():p.read_bytes()
-              for p in (HERE/"test_pilot.py",HERE/"test_isolation.py")}
+              for p in (HERE/"test_pilot.py",HERE/"test_isolation.py",HERE/"test_storage.py")}
     manifest = dict(schema=1,trade_authority="NONE",real_execution=False,
                     files={n:hashlib.sha256(v).hexdigest() for n,v in sources.items()},
                     verification_files={n:hashlib.sha256(v).hexdigest() for n,v in checks.items()})
@@ -101,7 +102,7 @@ def prepare(out):
         "m=json.loads((root/'source_manifest.json').read_text()); "
         "assert all(hashlib.sha256((root/n).read_bytes()).hexdigest()==h for n,h in m['verification_files'].items()); "
         "(root/'.git').touch(); "
-        "s=unittest.defaultTestLoader.loadTestsFromNames("+repr([MODULE+".test_pilot",MODULE+".test_isolation"])+"); "
+        "s=unittest.defaultTestLoader.loadTestsFromNames("+repr([MODULE+".test_pilot",MODULE+".test_isolation",MODULE+".test_storage"])+"); "
         "r=unittest.TextTestRunner(verbosity=2).run(s); "
         "sys.exit(1) if not r.wasSuccessful() else None; "
         "pathlib.Path('/tmp/igod-unit-tests.json').write_text(json.dumps(dict(tests=r.testsRun,success=True,python=sys.version,market_results=False)))")
