@@ -1,0 +1,24 @@
+{
+  "artifact_id": 16631953736,
+  "run_id": 49010999603,
+  "sha256": "094cb711fadbdcfc27fc5714219c0365e36631eed85a6b020772c496536ae51e",
+  "bytes": 9627,
+  "files": {
+    "Dockerfile.pinned": "434c2fc893f94074f3cc5d344404d7b87cf8273bf858d2116eccf928641cb642",
+    "base-pull.log": "ef3ed6f7b9af8d053af83c45b510761a4d553cdca4af45bfb7a0aef73f2c41d1",
+    "docker-build.log": "3145cb60e58b36a599d472d1c7705dd0df5bef572d4004f8e43dc2d10e6a916d",
+    "docker-inventory.log": "764d4457c0ed1c641ec39b0ada1fb084446762365542b986bc81d555483a93a1",
+    "docker-isolation.log": "caa4d13045a742542d1cb80044e7c6ae84aa7ca4fd34b49035ab9694e898f4e7",
+    "docker-public-data.log": "3f20f495c9a2b5c6927a7f87e9a574bfc986f210efe0627f92b97e1ef58ef499",
+    "image-id.txt": "9d205bc6d6cdea3d643756d0e5491aeefe1d35198594202e1e32d4cf9177644b",
+    "image-validation.json": "dffa0aa7c73fc168a10cbc940cecde9ebc72a370c524b10b7980dde1ee61e842",
+    "regression-baseline.json": "b0aa514440255169c2f79694106062045796c26319672aea216b5bfdd3b1f347",
+    "reproducible-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "source_commit": "7d3f37d11be21d6309730e90e96c00dacf730dc6",
+  "registry_manifest_digest": null,
+  "deployable_registry_image": false,
+  "railway_activated": false,
+  "real_execution": false,
+  "trade_authority": "NONE"
+}
