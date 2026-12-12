@@ -6,6 +6,7 @@ permissions:
   contents: read
 env:
   TARGET_SHA: __TARGET__
+  IGOD_PUBLISH_IMAGE: '0'
   PAPER_MODULE: research.confluence_1h_phase2.event_proximity.strict_series_audit.turn_intensity_phase1.phase1b_diagnostics.forward_shadow.turn_latency.tradingone_v2.seq.a26.a27.rsi_v1
 jobs:
   transfer:
@@ -62,9 +63,12 @@ jobs:
         run: python -m pip install -r requirements.txt -r research/confluence_1h/requirements-research.txt numpy==2.3.5
       - name: Linux Python3.12 specific and complete regression
         run: python -m "$PAPER_MODULE.ci" check --out "$RUNNER_TEMP/igod-results"
-      - name: Build, inspect, probe and push only a private image
+      - name: Build and verify Linux container without registry publication
+        run: python -m "$PAPER_MODULE.ci" image-check --out "$RUNNER_TEMP/igod-results"
+      - name: Publish only after explicit private-registry setup
+        if: env.IGOD_PUBLISH_IMAGE == '1'
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ secrets.IGOD_PAPER_GHCR_PUBLISH_TOKEN }}
         run: python -m "$PAPER_MODULE.ci" image --out "$RUNNER_TEMP/igod-results"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()

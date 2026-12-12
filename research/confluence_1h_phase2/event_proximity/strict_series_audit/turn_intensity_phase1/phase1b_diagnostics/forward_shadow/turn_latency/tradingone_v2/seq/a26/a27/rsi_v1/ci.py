@@ -64,7 +64,7 @@ def anonymous_docker_pull_denied(reference, folder):
     return dict(anonymous_pull="DENIED",empty_auth_config=True)
 
 
-def image(folder):
+def image(folder, publish=True):
     builder = importlib.import_module(__package__+".build")
     context = Path(os.environ["RUNNER_TEMP"])/"igod-closed-context"
     closure = builder.prepare(context)
@@ -80,7 +80,6 @@ def image(folder):
     local = "igod-paper-checked:"+target[:12]
     command(["docker","build","--progress=plain","--iidfile",str(folder/"image-id.txt"),
         "--label","org.opencontainers.image.revision="+target,
-        "--label","org.opencontainers.image.source=https://github.com/"+os.environ["GITHUB_REPOSITORY"],
         "-t",local,str(context)],folder,"docker-build")
     iso = command(["docker","run","--rm","--network","none","--read-only",
         "--tmpfs","/tmp:rw,noexec,nosuid,size=32m","--tmpfs","/data:rw,noexec,nosuid,size=16m",
@@ -105,23 +104,34 @@ def image(folder):
     info = json.loads(subprocess.check_output(["docker","image","inspect",local],text=True))[0]
     forbidden = ("BITUNIX","API_KEY","TOKEN","SECRET","PASSWORD","CREDENTIAL")
     assert not any(any(s in value.split("=",1)[0].upper() for s in forbidden) for value in info["Config"]["Env"])
+    validation = dict(source_commit=target,image_config_digest=info["Id"],registry_manifest_digest=None,
+        base_image=base,dockerfile_sha256=hashlib.sha256(recipe.encode()).hexdigest(),
+        isolation=isolation,filesystem=filesystem,closure=closure,
+        public_data_probe="PASS_NO_ACCOUNTS_ARMED",real_execution=False,trade_authority="NONE",
+        railway_activated=False,deployable_registry_image=False)
+    (folder/"image-validation.json").write_text(json.dumps(validation,indent=2)+"\n",encoding="utf-8")
+    print("IGOD_IMAGE_VALIDATION "+json.dumps(validation),flush=True)
+    if not publish:
+        return validation
     owner = os.environ["GITHUB_REPOSITORY"].split("/")[0].lower()
-    name = "igod-paper-trader-sealed-20261212"
-    token = os.environ["GH_TOKEN"]
+    name = "igod-paper-trader-r3-private"
+    token = os.environ.get("GH_TOKEN","")
+    if not token:
+        raise RuntimeError("PRIVATE_REGISTRY_PUBLISH_SECRET_REQUIRED_NO_UPLOAD")
     before = package_visibility(owner,name,token)
     if before not in (None,"private"):
         raise RuntimeError("REFUSE_NONPRIVATE_PACKAGE")
     remote = "ghcr.io/"+owner+"/"+name+":"+target
     command(["docker","tag",local,remote],folder,"image-tag")
     try:
-        command(["docker","login","ghcr.io","--username",os.environ.get("GITHUB_ACTOR",owner),"--password-stdin"],folder,"registry-login",input=token)
+        command(["docker","login","ghcr.io","--username",owner,"--password-stdin"],folder,"registry-login",input=token)
         if before is None:
             # Never upload application content into a namespace of unverified
             # visibility. A scratch seed contains labels only, no source/data.
             seed_context = Path(os.environ["RUNNER_TEMP"])/"igod-empty-privacy-seed"
             seed_context.mkdir(exist_ok=True)
             seed = "ghcr.io/"+owner+"/"+name+":privacy-preflight"
-            recipe_seed = "FROM scratch\nLABEL org.opencontainers.image.source=https://github.com/"+os.environ["GITHUB_REPOSITORY"]+"\nLABEL org.opencontainers.image.description=Empty-privacy-preflight-no-application-content\n"
+            recipe_seed = "FROM scratch\nLABEL org.opencontainers.image.description=Empty-privacy-preflight-no-application-content\n"
             command(["docker","build","-t",seed,"-f","-",str(seed_context)],folder,"privacy-seed-build",input=recipe_seed)
             command(["docker","push",seed],folder,"privacy-seed-push")
         visibility = None
@@ -157,6 +167,10 @@ def image(folder):
     print("IGOD_IMAGE_RESULT "+json.dumps(result),flush=True)
 
 
+def image_check(folder):
+    return image(folder,publish=False)
+
+
 def history(folder):
     extend = importlib.import_module(__package__+".extend")
     result = extend.run(folder/"december")
@@ -166,8 +180,8 @@ def history(folder):
 
 if __name__=="__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("task",choices=["check","image","history"])
+    parser.add_argument("task",choices=["check","image","image-check","history"])
     parser.add_argument("--out",type=Path,required=True)
     args = parser.parse_args()
     args.out.mkdir(parents=True,exist_ok=True)
-    globals()[args.task](args.out)
+    globals()[args.task.replace("-","_")](args.out)

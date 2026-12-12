@@ -37,7 +37,7 @@
   },
   "source": {
     "type": "PRIVATE_GHCR_IMAGE_BY_DIGEST",
-    "image": "PENDING_VERIFIED_GITHUB_ACTIONS_IMAGE",
+    "image": "BLOCKED_PENDING_VERIFIED_PRIVATE_REGISTRY_AND_MANIFEST_DIGEST",
     "automatic_repository_deploys": false,
     "registryPullCredentials": "CONTROL_PLANE_ONLY_OPERATOR_SETUP"
   },
@@ -47,12 +47,14 @@
   "existingResourcesMayChange": false,
   "gates": {
     "github_write": true,
-    "december_data_acquired": false,
+    "december_data_acquired": true,
     "unit_tests": true,
     "application_capability_probe": true,
-    "linux_docker_build": false,
+    "linux_docker_build": true,
     "owner_activation_approval": false,
-    "storage_policy_1GB": true
+    "storage_policy_1GB": true,
+    "private_registry_verified": false,
+    "railway_private_pull_configured": false
   },
   "storagePlan": {
     "stagedSizeMB": 1000,
@@ -66,5 +68,12 @@
     "quoteArchiveAgeHours": 48,
     "journalsRetained": true,
     "automaticArchiveDeletion": false
+  },
+  "registry_blocker": {
+    "observed": "GITHUB_TOKEN_CREATED_PUBLIC_PACKAGES_EVEN_EMPTY_SEEDS",
+    "application_public_package_removed": true,
+    "seed_only": true,
+    "actions_publish_secret": "IGOD_PAPER_GHCR_PUBLISH_TOKEN",
+    "worker_credentials": []
   }
 }

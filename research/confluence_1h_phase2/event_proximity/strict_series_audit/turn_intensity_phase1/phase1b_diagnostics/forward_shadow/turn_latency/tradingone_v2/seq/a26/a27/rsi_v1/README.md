@@ -112,8 +112,10 @@ Desde PowerShell, ops.ps1 tiene acciones explícitas y ninguna activa el piloto:
 
 Compare conserva el ancla/calientamiento previsto para cada replay. Verifica
 que la extensión no cambie ningún registro del ledger original. No selecciona
-perfil ni optimiza parámetros. La adquisición de diciembre sigue pendiente si
-el ordenador no puede abrir conexiones a la fuente pública.
+perfil ni optimiza parámetros. La comparación fija de diciembre ya se ejecutó
+en Actions: datos, recibos y operaciones están conservados y verificados.
+El registro privado sigue siendo un requisito pendiente; DEPLOYMENT.md recoge
+los resultados y la intervención mínima necesaria. Railway continúa inactivo.
 
 [Procedimiento Railway y coste](DEPLOYMENT.md). [Plan fijado](PLAN.md).
 [Configuración propuesta](deployment.json).
