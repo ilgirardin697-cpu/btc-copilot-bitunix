@@ -49,6 +49,27 @@ def package_visibility(image_owner, name, token):
         raise RuntimeError("PACKAGE_VISIBILITY_CHECK_FAILED_"+str(error.code)) from None
 
 
+def anonymous_pull_denied(owner, name, reference):
+    """Verify effective registry access without a GitHub credential or saved login."""
+    from urllib.parse import urlencode
+    scope = urlencode(dict(service="ghcr.io",scope=f"repository:{owner}/{name}:pull"))
+    request = urllib.request.Request("https://ghcr.io/token?"+scope)
+    try:
+        with urllib.request.urlopen(request,timeout=30) as response:
+            bearer = json.load(response)["token"]
+        request = urllib.request.Request(f"https://ghcr.io/v2/{owner}/{name}/manifests/{reference}",
+            headers={"Authorization":"Bearer "+bearer,
+                "Accept":"application/vnd.oci.image.manifest.v1+json, application/vnd.docker.distribution.manifest.v2+json"})
+        with urllib.request.urlopen(request,timeout=30):
+            raise RuntimeError("REFUSE_ANONYMOUSLY_READABLE_IMAGE")
+    except urllib.error.HTTPError as error:
+        payload = json.loads(error.read(16384))
+        codes = sorted({item.get("code") for item in payload.get("errors",[])})
+        if error.code not in (401,403) or not codes or any(c not in ("DENIED","UNAUTHORIZED") for c in codes):
+            raise RuntimeError("ANONYMOUS_REGISTRY_ACCESS_UNVERIFIED") from None
+        return dict(anonymous_pull="DENIED",http_status=error.code,error_codes=codes)
+
+
 def image(folder):
     builder = importlib.import_module(__package__+".build")
     context = Path(os.environ["RUNNER_TEMP"])/"igod-closed-context"
@@ -96,6 +117,9 @@ def image(folder):
     before = package_visibility(owner,name,token)
     if before not in (None,"private"):
         raise RuntimeError("REFUSE_NONPRIVATE_PACKAGE")
+    # GITHUB_TOKEN can publish/pull while the user-package metadata API returns
+    # 404. Refuse anonymous access before publishing, then prove both sides.
+    anonymous_pull_denied(owner,name,target)
     remote = "ghcr.io/"+owner+"/"+name+":"+target
     command(["docker","tag",local,remote],folder,"image-tag")
     try:
@@ -109,10 +133,14 @@ def image(folder):
             if visibility is not None:
                 break
             time.sleep(2)
-        assert visibility == "private"
+        if visibility not in (None,"private"):
+            raise RuntimeError("REFUSE_NONPRIVATE_PACKAGE")
+        command(["docker","pull",digest],folder,"authenticated-digest-pull")
+        access = anonymous_pull_denied(owner,name,digest.split("@",1)[1])
+        visibility_evidence = dict(metadata_visibility=visibility,authenticated_digest_pull="PASS",**access)
     finally:
         subprocess.run(["docker","logout","ghcr.io"],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
-    result = dict(source_commit=target,image=digest,visibility=visibility,base_image=base,
+    result = dict(source_commit=target,image=digest,visibility="private",visibility_evidence=visibility_evidence,base_image=base,
         dockerfile_sha256=hashlib.sha256(recipe.encode()).hexdigest(),isolation=isolation,
         filesystem=filesystem,closure=closure,railway_activated=False,real_execution=False,
         trade_authority="NONE",private_registry_pull_setup_required=True)
