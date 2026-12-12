@@ -49,25 +49,19 @@ def package_visibility(image_owner, name, token):
         raise RuntimeError("PACKAGE_VISIBILITY_CHECK_FAILED_"+str(error.code)) from None
 
 
-def anonymous_pull_denied(owner, name, reference):
-    """Verify effective registry access without a GitHub credential or saved login."""
-    from urllib.parse import urlencode
-    scope = urlencode(dict(service="ghcr.io",scope=f"repository:{owner}/{name}:pull"))
-    request = urllib.request.Request("https://ghcr.io/token?"+scope)
-    try:
-        with urllib.request.urlopen(request,timeout=30) as response:
-            bearer = json.load(response)["token"]
-        request = urllib.request.Request(f"https://ghcr.io/v2/{owner}/{name}/manifests/{reference}",
-            headers={"Authorization":"Bearer "+bearer,
-                "Accept":"application/vnd.oci.image.manifest.v1+json, application/vnd.docker.distribution.manifest.v2+json"})
-        with urllib.request.urlopen(request,timeout=30):
-            raise RuntimeError("REFUSE_ANONYMOUSLY_READABLE_IMAGE")
-    except urllib.error.HTTPError as error:
-        payload = json.loads(error.read(16384))
-        codes = sorted({item.get("code") for item in payload.get("errors",[])})
-        if error.code not in (401,403) or not codes or any(c not in ("DENIED","UNAUTHORIZED") for c in codes):
-            raise RuntimeError("ANONYMOUS_REGISTRY_ACCESS_UNVERIFIED") from None
-        return dict(anonymous_pull="DENIED",http_status=error.code,error_codes=codes)
+
+
+def anonymous_docker_pull_denied(reference, folder):
+    import re
+    config = Path(os.environ["RUNNER_TEMP"])/"igod-empty-docker-auth"
+    config.mkdir(exist_ok=True)
+    (config/"config.json").write_text('{"auths":{}}\n',encoding="utf-8")
+    result = subprocess.run(["docker","--config",str(config),"pull",reference],
+        stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)
+    (folder/"anonymous-digest-pull.log").write_text(result.stdout,encoding="utf-8")
+    if result.returncode == 0 or not re.search(r"denied|unauthorized|authentication required",result.stdout,re.I):
+        raise RuntimeError("ANONYMOUS_DOCKER_ACCESS_NOT_DENIED")
+    return dict(anonymous_pull="DENIED",empty_auth_config=True)
 
 
 def image(folder):
@@ -112,18 +106,33 @@ def image(folder):
     forbidden = ("BITUNIX","API_KEY","TOKEN","SECRET","PASSWORD","CREDENTIAL")
     assert not any(any(s in value.split("=",1)[0].upper() for s in forbidden) for value in info["Config"]["Env"])
     owner = os.environ["GITHUB_REPOSITORY"].split("/")[0].lower()
-    name = "igod-paper-trader-private-20261212"
+    name = "igod-paper-trader-sealed-20261212"
     token = os.environ["GH_TOKEN"]
     before = package_visibility(owner,name,token)
     if before not in (None,"private"):
         raise RuntimeError("REFUSE_NONPRIVATE_PACKAGE")
-    # GITHUB_TOKEN can publish/pull while the user-package metadata API returns
-    # 404. Refuse anonymous access before publishing, then prove both sides.
-    anonymous_pull_denied(owner,name,target)
     remote = "ghcr.io/"+owner+"/"+name+":"+target
     command(["docker","tag",local,remote],folder,"image-tag")
     try:
         command(["docker","login","ghcr.io","--username",os.environ.get("GITHUB_ACTOR",owner),"--password-stdin"],folder,"registry-login",input=token)
+        if before is None:
+            # Never upload application content into a namespace of unverified
+            # visibility. A scratch seed contains labels only, no source/data.
+            seed_context = Path(os.environ["RUNNER_TEMP"])/"igod-empty-privacy-seed"
+            seed_context.mkdir(exist_ok=True)
+            seed = "ghcr.io/"+owner+"/"+name+":privacy-preflight"
+            recipe_seed = "FROM scratch\nLABEL org.opencontainers.image.source=https://github.com/"+os.environ["GITHUB_REPOSITORY"]+"\nLABEL org.opencontainers.image.description=Empty-privacy-preflight-no-application-content\n"
+            command(["docker","build","-t",seed,"-f","-",str(seed_context)],folder,"privacy-seed-build",input=recipe_seed)
+            command(["docker","push",seed],folder,"privacy-seed-push")
+        visibility = None
+        for attempt in range(10):
+            visibility = package_visibility(owner,name,token)
+            if visibility is not None:
+                break
+            time.sleep(3)
+        if visibility != "private":
+            raise RuntimeError("EMPTY_SEED_NOT_PRIVATE_NO_APPLICATION_UPLOADED")
+        anonymous_docker_pull_denied("ghcr.io/"+owner+"/"+name+":privacy-preflight",folder)
         command(["docker","push",remote],folder,"registry-push")
         published = json.loads(subprocess.check_output(["docker","image","inspect",remote],text=True))[0]["RepoDigests"]
         digest = next(d for d in published if d.startswith("ghcr.io/"+owner+"/"+name+"@sha256:"))
@@ -133,10 +142,10 @@ def image(folder):
             if visibility is not None:
                 break
             time.sleep(2)
-        if visibility not in (None,"private"):
+        if visibility != "private":
             raise RuntimeError("REFUSE_NONPRIVATE_PACKAGE")
         command(["docker","pull",digest],folder,"authenticated-digest-pull")
-        access = anonymous_pull_denied(owner,name,digest.split("@",1)[1])
+        access = anonymous_docker_pull_denied(digest,folder)
         visibility_evidence = dict(metadata_visibility=visibility,authenticated_digest_pull="PASS",**access)
     finally:
         subprocess.run(["docker","logout","ghcr.io"],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
