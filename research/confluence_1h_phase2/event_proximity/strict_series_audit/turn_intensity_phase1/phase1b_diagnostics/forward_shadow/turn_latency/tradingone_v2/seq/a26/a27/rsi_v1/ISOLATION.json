@@ -1,0 +1,20 @@
+{
+  "checks": {
+    "private_dns": "DENIED_BEFORE_IO",
+    "private_socket": "DENIED_BEFORE_IO",
+    "order_http": "DENIED_BEFORE_IO",
+    "order_get": "DENIED_BEFORE_IO",
+    "executor": "DENIED_BEFORE_IO",
+    "private_file": "DENIED_BEFORE_IO",
+    "outside_volume_write": "DENIED_BEFORE_IO"
+  },
+  "pure_indicator_smoke": 300,
+  "real_execution": false,
+  "trade_authority": "NONE",
+  "platform": "win32",
+  "python": "3.12.12",
+  "source_runtime_files": 45,
+  "verification_files": 3,
+  "source_archive_sha256": "0cca4e6abfd953fd125be4bdf3cb850e9df3852965308d0d09979a42e1f742d0",
+  "linux_validation": "PENDING_GITHUB_ACTIONS"
+}

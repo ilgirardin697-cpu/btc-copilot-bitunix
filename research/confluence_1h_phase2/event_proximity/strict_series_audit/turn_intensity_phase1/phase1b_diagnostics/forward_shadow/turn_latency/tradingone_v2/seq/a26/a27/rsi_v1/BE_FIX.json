@@ -1,0 +1,51 @@
+{
+  "mode": "SYNTHETIC_REPRODUCTION_NOT_MARKET",
+  "cases": [
+    {
+      "side": 1,
+      "entry": 100.05,
+      "initial_stop": 94.8,
+      "atr": null,
+      "tp1": true,
+      "stop": 100.30045052556308,
+      "updates": [
+        {
+          "index": 4,
+          "kind": "SIM_STOP_UPDATE",
+          "available_at": 2000,
+          "trade_id": "BE_REPRO",
+          "old": 94.8,
+          "new": 100.30045052556308,
+          "effective_at": 2000,
+          "kind_name": "NET_BE_STOP",
+          "never_widened": true,
+          "prev_hash": "3455ddd5642d94edc3bd0644ef603434a154365c5dc15b2bfbcdbe3d7a5c0e23",
+          "record_hash": "c7141510173e2002ebe93e29bb8259ca20b5baf81d3a10dda9408d603ce9396f"
+        }
+      ]
+    },
+    {
+      "side": -1,
+      "entry": 99.85005000000001,
+      "initial_stop": 105.2,
+      "atr": null,
+      "tp1": true,
+      "stop": 99.60074902608638,
+      "updates": [
+        {
+          "index": 4,
+          "kind": "SIM_STOP_UPDATE",
+          "available_at": 2000,
+          "trade_id": "BE_REPRO",
+          "old": 105.2,
+          "new": 99.60074902608638,
+          "effective_at": 2000,
+          "kind_name": "NET_BE_STOP",
+          "never_widened": true,
+          "prev_hash": "d47f348265de42e6194fb73476947c6d672d18fbed1a424f6b50ab9b78f6015c",
+          "record_hash": "5d33e6c504a4ae63d73f38947442b37d51eed115fbc742315195bbf597ffdcdf"
+        }
+      ]
+    }
+  ]
+}

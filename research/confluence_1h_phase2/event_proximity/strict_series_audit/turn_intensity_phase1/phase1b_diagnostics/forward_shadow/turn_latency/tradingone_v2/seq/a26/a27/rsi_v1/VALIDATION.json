@@ -1,0 +1,60 @@
+{
+  "full_regression": {
+    "file": "paper-v2-regression.log",
+    "sha256": "5b19ca3ec7432e60cc22fe694e96bcca58d1315512e8c027d8372d2642304f4d",
+    "result": "Ran 1535 tests in 474.878s"
+  },
+  "worktree_specific": {
+    "file": "paper-v2-specific.log",
+    "sha256": "849f789cbb490907213856fac0d9567a173b05c0ef3f7aa1d04e54cb42e78b03",
+    "result": "Ran 38 tests in 58.898s"
+  },
+  "venv": {
+    "file": "paper-v2-venv.log",
+    "sha256": "aa65bf7c97834ba145cbedf1dfec8d58c5eec8056009bb830a4dc6343d9f42f1",
+    "result": "Ran 1 test in 1.261s"
+  },
+  "exported_specific": {
+    "file": "paper-v2-container-stage.log",
+    "sha256": "cc055e75cb9a8d3ca439123d1506b2354cab7ee5166d648cbea4d2bb232cc2a1",
+    "result": "Ran 39 tests in 51.609s"
+  },
+  "fixes": [
+    "ATR-independent break-even, monotone BE/trailing",
+    "interpreter-derived stdlib and active package allowlist",
+    "per-fill displayed liquidity and absent market timestamp",
+    "hourly SQLite/CPU/Linux RSS telemetry"
+  ],
+  "linux_python312_docker_build": "PASS_51_TESTS_ISOLATION_INVENTORY_PUBLIC_DATA",
+  "github_publication": "PR58_PUBLISHED_FAST_FORWARD_ONLY",
+  "december_market_data": "COMPLETED_VERIFIED_AND_PRESERVED",
+  "prospective_market_results": 0,
+  "railway_activated": false,
+  "storage_checks": {
+    "tests": 12,
+    "result": "PASS",
+    "log_sha256": "6013fb1f3b45f3bc6ac40ae88e173cbb7d8da0a21970a700b9fb844a03cb4684"
+  },
+  "r3_linux_regression": {
+    "run_id": 49008637415,
+    "source_commit": "7c3148d50f2362624164ecf6205b2ece2421e492",
+    "tests": 1551,
+    "failures": 0,
+    "skips": 1,
+    "specific_tests": 51,
+    "runtime_source_manifest_sha256": "85cf51180273f15f343ac486d34b37fa0b1818bf5f8e56e5c085887a80861c46"
+  },
+  "registry_image": {
+    "status": "BLOCKED_PRIVATE_REGISTRY_REQUIRED",
+    "manifest_digest": null,
+    "public_package_retired": true
+  },
+  "historical_evidence": {
+    "run_id": 49007996687,
+    "artifact_id": 16630663160,
+    "sha256": "6844f69aa7d702bb7f4a4d35dac9ec2b4bc621ffe8ff1a7d29cc230efcfd017a",
+    "files": 107,
+    "local_hashes_verified": true,
+    "preserved_branch": "igod-paper-evidence-20261212"
+  }
+}

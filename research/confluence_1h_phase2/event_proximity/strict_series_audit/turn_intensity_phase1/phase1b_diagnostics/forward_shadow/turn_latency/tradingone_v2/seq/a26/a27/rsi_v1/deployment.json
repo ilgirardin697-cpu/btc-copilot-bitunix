@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "projectId": "6c6bb439-74e8-44f8-9af8-3777e38ada89",
+  "environmentId": "16363ee1-7337-4d0f-a168-63a88d00dbe8",
+  "serviceId": "1ad33c88-747e-4aab-83bd-0630d3cc551c",
+  "service": "igod-paper-trader",
+  "mode": "PAPER_ONLY",
+  "trade_authority": "NONE",
+  "real_execution": false,
+  "activation": "REQUIRES_EXPLICIT_OWNER_APPROVAL",
+  "stagedPatch": "710c7884-43fe-459f-ad97-4332fc49279b",
+  "volume": {
+    "id": "f09c9e01-eb88-4130-8e0e-2964f0a89c11",
+    "name": "igod-paper-data",
+    "mountPath": "/data",
+    "sizeMB": 1000,
+    "region": "europe-west4-drams3a"
+  },
+  "desiredServiceUpdate": {
+    "projectId": "6c6bb439-74e8-44f8-9af8-3777e38ada89",
+    "environmentId": "16363ee1-7337-4d0f-a168-63a88d00dbe8",
+    "serviceId": "1ad33c88-747e-4aab-83bd-0630d3cc551c",
+    "sleepApplication": false,
+    "restartPolicyType": "ALWAYS",
+    "regions": {
+      "europe-west4-drams3a": {
+        "numReplicas": 1
+      }
+    },
+    "limits": {
+      "memoryGB": 0.5,
+      "vCPUs": 0.5
+    },
+    "overlapSeconds": 0,
+    "drainingSeconds": 30,
+    "staged": true
+  },
+  "source": {
+    "type": "PRIVATE_GHCR_IMAGE_BY_DIGEST",
+    "image": "BLOCKED_PENDING_VERIFIED_PRIVATE_REGISTRY_AND_MANIFEST_DIGEST",
+    "automatic_repository_deploys": false,
+    "registryPullCredentials": "CONTROL_PLANE_ONLY_OPERATOR_SETUP"
+  },
+  "privateVariables": [],
+  "sharedVariableReferences": [],
+  "publicDomains": [],
+  "existingResourcesMayChange": false,
+  "gates": {
+    "github_write": true,
+    "december_data_acquired": true,
+    "unit_tests": true,
+    "application_capability_probe": true,
+    "linux_docker_build": true,
+    "owner_activation_approval": false,
+    "storage_policy_1GB": true,
+    "private_registry_verified": false,
+    "railway_private_pull_configured": false
+  },
+  "storagePlan": {
+    "stagedSizeMB": 1000,
+    "confirmedCapacityBytes": 1000000000,
+    "alertsPercent": [
+      70,
+      85
+    ],
+    "pausePercent": 92,
+    "reserveBytes": 67108864,
+    "quoteArchiveAgeHours": 48,
+    "journalsRetained": true,
+    "automaticArchiveDeletion": false
+  },
+  "registry_blocker": {
+    "observed": "GITHUB_TOKEN_CREATED_PUBLIC_PACKAGES_EVEN_EMPTY_SEEDS",
+    "application_public_package_removed": true,
+    "seed_only": true,
+    "actions_publish_secret": "IGOD_PAPER_GHCR_PUBLISH_TOKEN",
+    "worker_credentials": []
+  }
+}

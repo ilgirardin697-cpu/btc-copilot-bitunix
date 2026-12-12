@@ -1,0 +1,260 @@
+{
+  "schema": 1,
+  "projectId": "6c6bb439-74e8-44f8-9af8-3777e38ada89",
+  "environmentId": "16363ee1-7337-4d0f-a168-63a88d00dbe8",
+  "existingSevenUnchanged": true,
+  "existingServices": [
+    {
+      "id": "392cd1d6-e315-44dc-8fa9-99d13c022622",
+      "name": "igod-backtest-lab",
+      "state": "live",
+      "source": {
+        "image": "python:3.12-slim",
+        "repo": null,
+        "branch": null
+      },
+      "regions": [
+        "sfo"
+      ],
+      "numReplicas": 1,
+      "cronSchedule": null,
+      "volumeMounts": [],
+      "latestDeployment": null,
+      "stagedChangeCount": 0
+    },
+    {
+      "id": "518ae522-e95d-4f7b-9fc8-3eb8b65e98c5",
+      "name": "btc-copilot-bitunix",
+      "state": "live",
+      "source": {
+        "image": null,
+        "repo": "ilgirardin697-cpu/btc-copilot-bitunix",
+        "branch": "v8-real-executor"
+      },
+      "regions": [
+        "sfo"
+      ],
+      "numReplicas": 1,
+      "cronSchedule": null,
+      "volumeMounts": [
+        {
+          "volumeId": "b861b92f-ac38-4bbc-b4ae-6008e391d777",
+          "volumeName": "btc-copilot-bitunix-volume",
+          "mountPath": "/data"
+        }
+      ],
+      "latestDeployment": {
+        "id": "16d80b60-5092-4e8b-acc6-23977d70fa23",
+        "status": "SUCCESS",
+        "createdAt": "2026-11-26T18:12:21.642Z",
+        "url": null
+      },
+      "stagedChangeCount": 0
+    },
+    {
+      "id": "aece2eee-06ec-45e7-a451-8c276c682ff5",
+      "name": "bitman-market-data",
+      "state": "live",
+      "source": {
+        "image": null,
+        "repo": "ilgirardin697-cpu/btc-copilot-bitunix",
+        "branch": "mlrsi-mtf-observer"
+      },
+      "regions": [
+        "europe-west4-drams3a"
+      ],
+      "numReplicas": 1,
+      "cronSchedule": null,
+      "volumeMounts": [],
+      "latestDeployment": {
+        "id": "85ab6fa8-80cd-49f4-ac84-617c2aa418fa",
+        "status": "SUCCESS",
+        "createdAt": "2026-10-19T18:40:36.055Z",
+        "url": null
+      },
+      "stagedChangeCount": 0
+    },
+    {
+      "id": "84c9095b-55d3-4016-a959-5f8c5dadc79a",
+      "name": "igod-daily-plan",
+      "state": "live",
+      "source": {
+        "image": null,
+        "repo": "ilgirardin697-cpu/btc-copilot-bitunix",
+        "branch": "igod-daily-plan-age-fix"
+      },
+      "regions": [
+        "europe-west4-drams3a"
+      ],
+      "numReplicas": 1,
+      "cronSchedule": null,
+      "volumeMounts": [
+        {
+          "volumeId": "8783dd35-cdcb-488a-9222-e1ca6645230d",
+          "volumeName": "igod-daily-plan-data",
+          "mountPath": "/daily-plan-data"
+        }
+      ],
+      "latestDeployment": {
+        "id": "3203c66a-8ad5-417f-a4ee-696a9f0b7b65",
+        "status": "SUCCESS",
+        "createdAt": "2026-10-30T20:55:22.613Z",
+        "url": null
+      },
+      "stagedChangeCount": 0
+    },
+    {
+      "id": "00311864-c2fd-42a6-ae67-72b1ce4fc3f0",
+      "name": "igod-backtest-lab-Tovf",
+      "state": "live",
+      "source": {
+        "image": "ghcr.io/railwayapp/function-bun:1.4.0",
+        "repo": null,
+        "branch": null
+      },
+      "regions": [
+        "sfo"
+      ],
+      "numReplicas": 1,
+      "cronSchedule": null,
+      "volumeMounts": [],
+      "latestDeployment": null,
+      "stagedChangeCount": 0
+    },
+    {
+      "id": "d338d8ff-d7bd-4b3b-8e08-ac67dee415ea",
+      "name": "btc-backtest-run-iG9K",
+      "state": "live",
+      "source": {
+        "image": "python:3.11-slim",
+        "repo": null,
+        "branch": null
+      },
+      "regions": [
+        "sfo"
+      ],
+      "numReplicas": 1,
+      "cronSchedule": null,
+      "volumeMounts": [],
+      "latestDeployment": {
+        "id": "284aabff-039b-4648-ac35-52d28e3046c0",
+        "status": "SUCCESS",
+        "createdAt": "2026-10-01T15:05:49.587Z",
+        "url": null
+      },
+      "stagedChangeCount": 0
+    },
+    {
+      "id": "0d3dceaa-b523-4ad8-b8c3-48e421af8f97",
+      "name": "igod-trade-guardian",
+      "state": "live",
+      "source": {
+        "image": null,
+        "repo": "ilgirardin697-cpu/btc-copilot-bitunix",
+        "branch": "guardian-capital-v2-risk-campaign-fixes"
+      },
+      "regions": [
+        "sfo"
+      ],
+      "numReplicas": 1,
+      "cronSchedule": null,
+      "volumeMounts": [
+        {
+          "volumeId": "e83778fa-bae1-48f3-8cb6-b53fbb57dfed",
+          "volumeName": "igod-guardian-data",
+          "mountPath": "/data"
+        }
+      ],
+      "latestDeployment": {
+        "id": "b480cc02-b0a2-4dea-958f-80071242af5e",
+        "status": "SUCCESS",
+        "createdAt": "2026-11-27T16:38:46.816Z",
+        "url": null
+      },
+      "stagedChangeCount": 0
+    }
+  ],
+  "sharedVariableNames": [],
+  "staged": {
+    "project": {
+      "id": "6c6bb439-74e8-44f8-9af8-3777e38ada89",
+      "name": "victorious-energy"
+    },
+    "environment": {
+      "id": "16363ee1-7337-4d0f-a168-63a88d00dbe8",
+      "name": "production"
+    },
+    "staged": {
+      "patchId": "710c7884-43fe-459f-ad97-4332fc49279b",
+      "status": "STAGED",
+      "changeCount": 5,
+      "message": null,
+      "createdAt": "2026-12-11T09:54:56.833Z",
+      "updatedAt": "2026-12-11T09:55:28.673Z"
+    },
+    "destructive": false,
+    "resources": [
+      {
+        "kind": "service",
+        "id": "1ad33c88-747e-4aab-83bd-0630d3cc551c",
+        "name": "igod-paper-trader",
+        "action": "create",
+        "changes": [
+          {
+            "path": "services.1ad33c88-747e-4aab-83bd-0630d3cc551c.isCreated",
+            "displayName": "Is Created",
+            "type": "added",
+            "from": "",
+            "to": "CREATED",
+            "destructive": false
+          },
+          {
+            "path": "services.1ad33c88-747e-4aab-83bd-0630d3cc551c.volumeMounts.f09c9e01-eb88-4130-8e0e-2964f0a89c11.mountPath",
+            "displayName": "Mount Path",
+            "type": "added",
+            "from": "",
+            "to": "/data",
+            "destructive": false
+          }
+        ]
+      },
+      {
+        "kind": "volume",
+        "id": "f09c9e01-eb88-4130-8e0e-2964f0a89c11",
+        "name": "igod-paper-data",
+        "action": "create",
+        "changes": [
+          {
+            "path": "volumes.f09c9e01-eb88-4130-8e0e-2964f0a89c11.region",
+            "displayName": "Region",
+            "type": "added",
+            "from": "",
+            "to": "europe-west4-drams3a",
+            "destructive": false
+          },
+          {
+            "path": "volumes.f09c9e01-eb88-4130-8e0e-2964f0a89c11.sizeMB",
+            "displayName": "Size MB",
+            "type": "added",
+            "from": "",
+            "to": "1000",
+            "destructive": false
+          },
+          {
+            "path": "volumes.f09c9e01-eb88-4130-8e0e-2964f0a89c11.isCreated",
+            "displayName": "Is Created",
+            "type": "added",
+            "from": "",
+            "to": "CREATED",
+            "destructive": false
+          }
+        ]
+      }
+    ],
+    "sharedVariables": [],
+    "privateNetworkDisabled": null,
+    "managedDatabaseEdits": []
+  },
+  "serviceConfigurationApplied": false,
+  "applicationActivated": false
+}

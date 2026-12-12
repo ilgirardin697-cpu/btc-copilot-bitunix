@@ -1,0 +1,10 @@
+{
+  "tests": 39,
+  "success": true,
+  "python": "3.12.12 (main, Oct 10 2025, 12:42:57)  [GCC UCRT 15.2.0 64 bit (AMD64)]",
+  "market_results": false,
+  "platform": "win32",
+  "docker_executed": false,
+  "linux_python312_validated": false,
+  "purpose": "Equivalent Docker verification command on exported context; Windows only"
+}

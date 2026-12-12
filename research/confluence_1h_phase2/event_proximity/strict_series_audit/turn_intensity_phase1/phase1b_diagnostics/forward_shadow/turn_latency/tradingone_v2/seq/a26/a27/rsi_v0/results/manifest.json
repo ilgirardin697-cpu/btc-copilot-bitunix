@@ -1,0 +1,279 @@
+{
+  "schema": 1,
+  "venue": "BINANCE_SPOT",
+  "symbol": "BTCUSDT",
+  "start": 1794960000000,
+  "cutoff": 1795676400000,
+  "warmup": {
+    "1h": 1783422000000,
+    "15m": 1794355200000
+  },
+  "sha256": {
+    "1h": "a2019070edb55e496784585b7cff2c60815b5d8aa2ab5075ffc7c79cd070698c",
+    "15m": "8b775db0bf64db18cf8b2845954b4dad076e828749d33d61e0d000db367b4134"
+  },
+  "rows": {
+    "1h": 3404,
+    "15m": 1468
+  },
+  "receipts": [
+    {
+      "url": "https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=1h&startTime=1783422000000&endTime=1794941999999&limit=1000",
+      "params": {
+        "symbol": "BTCUSDT",
+        "interval": "1h",
+        "startTime": 1783422000000,
+        "endTime": 1794941999999,
+        "limit": 1000
+      },
+      "request_sent_at": "2026-11-17T19:28:23.219441+00:00",
+      "response_received_at": "2026-11-17T19:28:24.568283+00:00",
+      "http_status": 200,
+      "content_type": "application/json;charset=UTF-8",
+      "bytes": 178037,
+      "sha256": "7200b797bba38b972ed76b725cfb5a60deb838e56ac1f961947c74b06472f253",
+      "file": "raw/tv2_data_page_0.json",
+      "source": "BINANCE_SPOT_PUBLIC_REST",
+      "received_at_ms": 1794943704568,
+      "original_capture_folder": "tv2_data"
+    },
+    {
+      "url": "https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=1h&startTime=1787022000000&endTime=1794941999999&limit=1000",
+      "params": {
+        "symbol": "BTCUSDT",
+        "interval": "1h",
+        "startTime": 1787022000000,
+        "endTime": 1794941999999,
+        "limit": 1000
+      },
+      "request_sent_at": "2026-11-17T19:28:24.575465+00:00",
+      "response_received_at": "2026-11-17T19:28:24.952714+00:00",
+      "http_status": 200,
+      "content_type": "application/json;charset=UTF-8",
+      "bytes": 178717,
+      "sha256": "d1a45e656bb3475cf11d21d62c7def136cc6b13f873a18b582c021fd5c971af4",
+      "file": "raw/tv2_data_page_1.json",
+      "source": "BINANCE_SPOT_PUBLIC_REST",
+      "received_at_ms": 1794943704952,
+      "original_capture_folder": "tv2_data"
+    },
+    {
+      "url": "https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=1h&startTime=1790622000000&endTime=1794941999999&limit=1000",
+      "params": {
+        "symbol": "BTCUSDT",
+        "interval": "1h",
+        "startTime": 1790622000000,
+        "endTime": 1794941999999,
+        "limit": 1000
+      },
+      "request_sent_at": "2026-11-17T19:28:24.963488+00:00",
+      "response_received_at": "2026-11-17T19:28:25.341829+00:00",
+      "http_status": 200,
+      "content_type": "application/json;charset=UTF-8",
+      "bytes": 178394,
+      "sha256": "d05bd1ce6e8e2f2d36b25ccbd196e243d257e7c9c57d0d922277af73f0163771",
+      "file": "raw/tv2_data_page_2.json",
+      "source": "BINANCE_SPOT_PUBLIC_REST",
+      "received_at_ms": 1794943705341,
+      "original_capture_folder": "tv2_data"
+    },
+    {
+      "url": "https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=1h&startTime=1794222000000&endTime=1794941999999&limit=1000",
+      "params": {
+        "symbol": "BTCUSDT",
+        "interval": "1h",
+        "startTime": 1794222000000,
+        "endTime": 1794941999999,
+        "limit": 1000
+      },
+      "request_sent_at": "2026-11-17T19:28:25.351512+00:00",
+      "response_received_at": "2026-11-17T19:28:25.687215+00:00",
+      "http_status": 200,
+      "content_type": "application/json;charset=UTF-8",
+      "bytes": 35877,
+      "sha256": "c4b8f66a18e3fe23277ee2667d45be429b831b6bf4c3d41c6d5469eaf8a1a53b",
+      "file": "raw/tv2_data_page_3.json",
+      "source": "BINANCE_SPOT_PUBLIC_REST",
+      "received_at_ms": 1794943705687,
+      "original_capture_folder": "tv2_data"
+    },
+    {
+      "file": "raw/seq_data_15m_0.json",
+      "url": "https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=15m&startTime=1792630800000&endTime=1795510799999&limit=1000",
+      "params": {
+        "symbol": "BTCUSDT",
+        "interval": "15m",
+        "startTime": 1792630800000,
+        "endTime": 1795510799999,
+        "limit": 1000
+      },
+      "sent_at": "2026-11-24T09:59:49.557155+00:00",
+      "received_at": "2026-11-24T09:59:50.917597+00:00",
+      "status": 200,
+      "sha256": "e3d43280f87deb799d402ffe2b525dacfb3576e6cc44996de5c47ef8aad622d2",
+      "bytes": 175127,
+      "received_at_ms": 1795514390917,
+      "original_capture_folder": "seq_data"
+    },
+    {
+      "file": "raw/seq_data_15m_1.json",
+      "url": "https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=15m&startTime=1793530800000&endTime=1795510799999&limit=1000",
+      "params": {
+        "symbol": "BTCUSDT",
+        "interval": "15m",
+        "startTime": 1793530800000,
+        "endTime": 1795510799999,
+        "limit": 1000
+      },
+      "sent_at": "2026-11-24T09:59:50.925029+00:00",
+      "received_at": "2026-11-24T09:59:51.477499+00:00",
+      "status": 200,
+      "sha256": "c680840ec9a9811cf8e38fdd796c0eec2d45a80145864c4aed64948d05597244",
+      "bytes": 175068,
+      "received_at_ms": 1795514391477,
+      "original_capture_folder": "seq_data"
+    },
+    {
+      "file": "raw/seq_data_15m_2.json",
+      "url": "https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=15m&startTime=1794430800000&endTime=1795510799999&limit=1000",
+      "params": {
+        "symbol": "BTCUSDT",
+        "interval": "15m",
+        "startTime": 1794430800000,
+        "endTime": 1795510799999,
+        "limit": 1000
+      },
+      "sent_at": "2026-11-24T09:59:51.484127+00:00",
+      "received_at": "2026-11-24T09:59:51.770113+00:00",
+      "status": 200,
+      "sha256": "b3f25bcc3c39ddf1014383e3a6971b5e822303ff37e79b5da9fa819bdc1e504a",
+      "bytes": 176332,
+      "received_at_ms": 1795514391770,
+      "original_capture_folder": "seq_data"
+    },
+    {
+      "file": "raw/seq_data_15m_3.json",
+      "url": "https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=15m&startTime=1795330800000&endTime=1795510799999&limit=1000",
+      "params": {
+        "symbol": "BTCUSDT",
+        "interval": "15m",
+        "startTime": 1795330800000,
+        "endTime": 1795510799999,
+        "limit": 1000
+      },
+      "sent_at": "2026-11-24T09:59:51.780420+00:00",
+      "received_at": "2026-11-24T09:59:52.055911+00:00",
+      "status": 200,
+      "sha256": "8f17db616a5c390d74d10f95093cfebefcecdca6a2571a72c56b8426e56fe311",
+      "bytes": 35197,
+      "received_at_ms": 1795514392055,
+      "original_capture_folder": "seq_data"
+    },
+    {
+      "file": "raw/seq_data_1h_0.json",
+      "url": "https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=1h&startTime=1789030800000&endTime=1795510799999&limit=1000",
+      "params": {
+        "symbol": "BTCUSDT",
+        "interval": "1h",
+        "startTime": 1789030800000,
+        "endTime": 1795510799999,
+        "limit": 1000
+      },
+      "sent_at": "2026-11-24T09:59:52.192657+00:00",
+      "received_at": "2026-11-24T09:59:52.479719+00:00",
+      "status": 200,
+      "sha256": "62dc0ff695416a1679f9a48593cab8f3f9fe722afac5318c70f562c9964c4389",
+      "bytes": 178500,
+      "received_at_ms": 1795514392479,
+      "original_capture_folder": "seq_data"
+    },
+    {
+      "file": "raw/seq_data_1h_1.json",
+      "url": "https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=1h&startTime=1792630800000&endTime=1795510799999&limit=1000",
+      "params": {
+        "symbol": "BTCUSDT",
+        "interval": "1h",
+        "startTime": 1792630800000,
+        "endTime": 1795510799999,
+        "limit": 1000
+      },
+      "sent_at": "2026-11-24T09:59:52.486720+00:00",
+      "received_at": "2026-11-24T09:59:52.768394+00:00",
+      "status": 200,
+      "sha256": "507b25cd865d0e49a39fdb68e42c929489e39cb38444a17e179b79f1764d5b28",
+      "bytes": 143053,
+      "received_at_ms": 1795514392768,
+      "original_capture_folder": "seq_data"
+    },
+    {
+      "file": "raw/seq26_data_15m.json",
+      "url": "https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=15m&startTime=1795509900000&endTime=1795676399999&limit=1000",
+      "params": {
+        "symbol": "BTCUSDT",
+        "interval": "15m",
+        "startTime": 1795509900000,
+        "endTime": 1795676399999,
+        "limit": 1000
+      },
+      "sent_at": "2026-11-26T08:36:30.685384+00:00",
+      "received_at": "2026-11-26T08:36:32.074647+00:00",
+      "status": 200,
+      "sha256": "3d92a8e89b7ba9e2a780cf61727c6bf94436d627e7f6d5fff228ca80f5e876db",
+      "received_at_ms": 1795682192074,
+      "original_capture_folder": "seq26_data"
+    },
+    {
+      "file": "raw/seq26_data_1h.json",
+      "url": "https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=1h&startTime=1795507200000&endTime=1795676399999&limit=1000",
+      "params": {
+        "symbol": "BTCUSDT",
+        "interval": "1h",
+        "startTime": 1795507200000,
+        "endTime": 1795676399999,
+        "limit": 1000
+      },
+      "sent_at": "2026-11-26T08:36:32.199534+00:00",
+      "received_at": "2026-11-26T08:36:32.458715+00:00",
+      "status": 200,
+      "sha256": "f8a102110fcb9793f0577c1340fb0f540d6c339ea8f4976a1f42f7802879f86c",
+      "received_at_ms": 1795682192458,
+      "original_capture_folder": "seq26_data"
+    }
+  ],
+  "reused_cache_sources": [
+    {
+      "folder": "tv2_data",
+      "manifest_sha256": "4e2e2e26f7f00f628f04f57c7f17f6f4c928f4b85176c94588861812c819ca48",
+      "selected_receipt_files": [
+        "page_0.json",
+        "page_1.json",
+        "page_2.json",
+        "page_3.json"
+      ]
+    },
+    {
+      "folder": "seq_data",
+      "manifest_sha256": "13b2c107c290a1215eb99863fcbe0843574d57119fa56698f0e38e95ce31ab15",
+      "selected_receipt_files": [
+        "15m_0.json",
+        "15m_1.json",
+        "15m_2.json",
+        "15m_3.json",
+        "1h_0.json",
+        "1h_1.json"
+      ]
+    },
+    {
+      "folder": "seq26_data",
+      "manifest_sha256": "fd53a94c7254dc5db4ebf700a623aa3280ee3abe32d354518a3ec97915542685",
+      "selected_receipt_files": [
+        "15m.json",
+        "1h.json"
+      ]
+    }
+  ],
+  "provenance": "REUSED_DOCUMENTED_PUBLIC_CAPTURES_NOT_NEW_DOWNLOAD",
+  "period_reason": "Fresh acquisition blocked; availability-fixed historical fallback",
+  "trade_authority": "NONE",
+  "real_execution": false
+}

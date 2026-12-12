@@ -1,0 +1,51 @@
+{
+  "full_regression_tests": 1496,
+  "full_regression_seconds": 445.709,
+  "full_regression_passed": true,
+  "original_zip_tests": 4,
+  "added_tests": 15,
+  "unchanged_isolation_checks_passed": true,
+  "independent_replay_csvs_byte_identical": true,
+  "restart_profile_ledger_and_economics_identical": 3,
+  "duplicate_ingestion": "NOOP",
+  "sqlite_integrity": "ok",
+  "independent_process_restart_verified": {
+    "separate_python_processes": 3,
+    "all_exit_codes": 0,
+    "bootstrap_batches": 1,
+    "resumed_batches": 2,
+    "duplicate_status": "DUPLICATE_NOOP",
+    "complete_checkpoint_identical_to_verified_reference": true,
+    "checkpoint_state_sha256": "bcba0dfee76488e28d7be190cb81403deb0f2c40ed57ebf7c472acd0f429c906",
+    "sqlite_integrity": "ok",
+    "real_execution": false,
+    "trade_authority": "NONE"
+  },
+  "runtime": {
+    "python": "3.12.12 (main, Oct 10 2025, 12:42:57)  [GCC UCRT 15.2.0 64 bit (AMD64)]",
+    "numpy": "2.3.5"
+  },
+  "virtual_entries": 18,
+  "closed_virtual_trades": 15,
+  "open_positions_at_cutoff": 3,
+  "source_raw_receipts_verified": 12,
+  "source": "REUSED_DOCUMENTED_PUBLIC_CAPTURES_NOT_NEW_DOWNLOAD",
+  "production_and_prior_artifacts": "UNMODIFIED",
+  "no_new_workflow": true,
+  "no_deployment": true,
+  "trade_authority": "NONE",
+  "real_execution": false,
+  "baseline": "668c93c5e404a24509757a4a62634a4b40b9547b",
+  "checkpoint_sha256": "2fe6c2767c15f27d86584282fdc4348bd8d036d441726ac41e51403c1184e941",
+  "checkpoint_state_sha256": "bcba0dfee76488e28d7be190cb81403deb0f2c40ed57ebf7c472acd0f429c906",
+  "implementation_sha256": "560e2f412e76a9ed52857d8211eefa569699917adc268cb1d71f23a9a98178d6",
+  "first_regression": "10 isolation failures and 12 tzdata errors; fixed without weakening tests",
+  "tzdata_test_dependency": {
+    "version": "2025.2",
+    "sha256": "1a403fada01ff9221ca8044d701868fa132215d84beb92242d9acd2147f667a8",
+    "source": "https://pypi.org/project/tzdata/2025.2/#files",
+    "location": "isolated local dependency directory; no system install"
+  },
+  "publication": "BLOCKED_GITHUB_WRITE_403_AND_LOCAL_NETWORK",
+  "fresh_data_comparison": "PENDING_NETWORK_ACCESS"
+}
