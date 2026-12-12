@@ -1,0 +1,49 @@
+name: I-GOD registry verification
+on: create
+permissions:
+  contents: read
+jobs:
+  registry:
+    if: github.event.ref == 'igod-paper-registry-check-20261212'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      packages: write
+      actions: read
+    env:
+      PAPER_MODULE: research.confluence_1h_phase2.event_proximity.strict_series_audit.turn_intensity_phase1.phase1b_diagnostics.forward_shadow.turn_latency.tradingone_v2.seq.a26.a27.rsi_v1
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 7c3148d50f2362624164ecf6205b2ece2421e492
+          persist-credentials: false
+      - name: Inspect registry visibility and already-built image evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import json,os,urllib.request,urllib.error,importlib,subprocess,zipfile,hashlib
+          owner=os.environ["GITHUB_REPOSITORY"].split("/")[0].lower()
+          name="igod-paper-trader-private-20261212"
+          for suffix in (f"users/{owner}/packages/container/{name}",f"users/{owner}/packages/container/{name}/versions"):
+              request=urllib.request.Request("https://api.github.com/"+suffix,headers={"Authorization":"Bearer "+os.environ["GH_TOKEN"],"Accept":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"})
+              try:
+                  with urllib.request.urlopen(request,timeout=30) as f:data=json.load(f)
+                  rows=data if isinstance(data,list) else [data]
+                  print("REGISTRY_METADATA "+json.dumps([dict(id=x.get("id"),name=x.get("name"),visibility=x.get("visibility"),repository=x.get("repository",{}).get("full_name"),metadata=x.get("metadata")) for x in rows]))
+              except urllib.error.HTTPError as error:
+                  print("REGISTRY_API_STATUS "+str(error.code))
+          ci=importlib.import_module(os.environ["PAPER_MODULE"]+".ci")
+          try:print("ANONYMOUS_REGISTRY "+json.dumps(ci.anonymous_pull_denied(owner,name,"51bdfde28f04116a1a5bb3bd386cd24be8b6f9fc")))
+          except Exception as error:print("ANONYMOUS_REGISTRY "+type(error).__name__+":"+str(error))
+          raw=subprocess.check_output(["gh","api","repos/"+os.environ["GITHUB_REPOSITORY"]+"/actions/artifacts/16631461861/zip"])
+          assert hashlib.sha256(raw).hexdigest()=="3aa40d32aa4f25d1985d4aa083257c9be4624aa31ac9d5ed4548402d887340e3"
+          import io
+          with zipfile.ZipFile(io.BytesIO(raw)) as z:
+              print("IMAGE_EVIDENCE_FILES "+json.dumps(z.namelist()))
+              for filename in ("registry-push.log","docker-isolation.log","docker-inventory.log","docker-public-data.log","Dockerfile.pinned"):
+                  text=z.read(filename).decode()
+                  print("IMAGE_EVIDENCE "+filename+" "+text[:5000])
+          
+          PY
