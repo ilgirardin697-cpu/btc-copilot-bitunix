@@ -1,0 +1,100 @@
+name: I-GOD isolated paper validation
+# Auxiliary branch only. A create event avoids rerunning production workflows
+# for the transport commit marked [skip ci]; PR58 itself never skips checks.
+on: create
+permissions:
+  contents: read
+env:
+  TARGET_SHA: 7f56611e810873712b769ad2f4190a650dbcdbfc
+  PAPER_MODULE: research.confluence_1h_phase2.event_proximity.strict_series_audit.turn_intensity_phase1.phase1b_diagnostics.forward_shadow.turn_latency.tradingone_v2.seq.a26.a27.rsi_v1
+jobs:
+  transfer:
+    if: github.event.ref_type == 'branch' && github.event.ref == 'igod-paper-activation-check-20261212-01'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify the exact offline Git bundle and import without rewriting
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          python - <<'PY'
+          import hashlib,os,pathlib,subprocess
+          p=pathlib.Path('paper-transfer.bundle')
+          p.write_bytes(b''.join(x.read_bytes() for x in sorted(pathlib.Path('paper-transfer').glob('part-*'))))
+          assert hashlib.sha256(p.read_bytes()).hexdigest()=='a01a9a80dd8ae68e835fb73a03e168bf27ab0faffba693dc038951ab24c542b2'
+          subprocess.run(['git','bundle','verify',str(p)],check=True)
+          subprocess.run(['git','fetch','./'+str(p),'refs/heads/igod-sequential-market-shadow'],check=True)
+          target=os.environ['TARGET_SHA']
+          assert subprocess.check_output(['git','rev-parse','FETCH_HEAD'],text=True).strip()==target
+          subprocess.run(['git','merge-base','--is-ancestor','668c93c5e404a24509757a4a62634a4b40b9547b',target],check=True)
+          helper=pathlib.Path(os.environ['RUNNER_TEMP'])/'igod-askpass'
+          helper.write_text('#!/bin/sh\ncase "$1" in *Username*) echo x-access-token;; *) printf "%s\\n" "$GH_TOKEN";; esac\n')
+          helper.chmod(0o700)
+          env=dict(os.environ,GIT_ASKPASS=str(helper),GIT_TERMINAL_PROMPT='0')
+          try:
+            subprocess.run(['git','push','origin',target+':refs/heads/igod-paper-objects-20261212-01'],env=env,check=True)
+          finally:
+            helper.unlink()
+          print('IGOD_OBJECTS_AVAILABLE '+target,flush=True)
+          PY
+  verify-image:
+    needs: transfer
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 7f56611e810873712b769ad2f4190a650dbcdbfc
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Install documented test dependencies
+        run: python -m pip install -r requirements.txt -r research/confluence_1h/requirements-research.txt numpy==2.3.5
+      - name: Linux Python3.12 specific and complete regression
+        run: python -m "$PAPER_MODULE.ci" check --out "$RUNNER_TEMP/igod-results"
+      - name: Build, inspect, probe and push only a private image
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -m "$PAPER_MODULE.ci" image --out "$RUNNER_TEMP/igod-results"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: igod-linux-image-7f56611e810873712b769ad2f4190a650dbcdbfc
+          path: ${{ runner.temp }}/igod-results
+          retention-days: 14
+  historical:
+    needs: transfer
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 7f56611e810873712b769ad2f4190a650dbcdbfc
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5 requests tzdata
+      - name: Frozen December comparison, public data, no profile selection
+        run: python -m "$PAPER_MODULE.ci" history --out "$RUNNER_TEMP/igod-results"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: igod-december-7f56611e810873712b769ad2f4190a650dbcdbfc
+          path: ${{ runner.temp }}/igod-results
+          retention-days: 14
+
