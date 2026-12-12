@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 import subprocess
 import sys
+import time
 import urllib.error
 import urllib.request
 
@@ -29,6 +30,9 @@ def check(folder):
         raise RuntimeError("LINUX_PYTHON_312_REQUIRED")
     command([sys.executable,"-m","unittest",__package__+".test_pilot",__package__+".test_isolation",__package__+".test_storage","-v"],folder,"specific")
     command([sys.executable,"-m","unittest","discover","-v"],folder,"regression")
+    for label in ("specific","regression"):
+        lines=(folder/(label+".log")).read_text("utf-8").splitlines()
+        print("IGOD_TEST_SUMMARY "+label+" "+" | ".join(x for x in lines if x.startswith("Ran ") or x.startswith("OK")),flush=True)
     print("IGOD_LINUX_REGRESSION_OK",flush=True)
 
 
@@ -72,11 +76,12 @@ def image(folder):
         "import pathlib,json,hashlib,sys; p=pathlib.Path('/app'); "
         "m=json.loads((p/'source_manifest.json').read_text()); "
         "actual={str(x.relative_to(p)) for x in p.rglob('*') if x.is_file()}; "
-        "assert actual==set(m['files'])|{'source_manifest.json'}; "
+        "expected=set(m['files'])|{'source_manifest.json'}; "
+        "assert actual==expected,dict(unexpected=sorted(actual-expected),missing=sorted(expected-actual)); "
         "assert all(hashlib.sha256((p/n).read_bytes()).hexdigest()==v for n,v in m['files'].items()); "
         "print(json.dumps(dict(python=sys.version,files=len(actual),tests=json.loads(pathlib.Path('/tmp/igod-unit-tests.json').read_text()))))")
     inventory = command(["docker","run","--rm","--network","none","--read-only",
-        "--entrypoint","python",local,"-I","-c",fs_code],folder,"docker-inventory")
+        "--entrypoint","python",local,"-B","-I","-c",fs_code],folder,"docker-inventory")
     filesystem = json.loads(inventory.read_text().splitlines()[-1])
     assert filesystem["python"].startswith("3.12.") and filesystem["tests"]["success"]
     command(["docker","run","--rm","--read-only",
@@ -94,11 +99,16 @@ def image(folder):
     remote = "ghcr.io/"+owner+"/"+name+":"+target
     command(["docker","tag",local,remote],folder,"image-tag")
     try:
-        command(["docker","login","ghcr.io","--username",owner,"--password-stdin"],folder,"registry-login",input=token)
+        command(["docker","login","ghcr.io","--username",os.environ.get("GITHUB_ACTOR",owner),"--password-stdin"],folder,"registry-login",input=token)
         command(["docker","push",remote],folder,"registry-push")
         published = json.loads(subprocess.check_output(["docker","image","inspect",remote],text=True))[0]["RepoDigests"]
         digest = next(d for d in published if d.startswith("ghcr.io/"+owner+"/"+name+"@sha256:"))
-        visibility = package_visibility(owner,name,token)
+        visibility = None
+        for attempt in range(6):
+            visibility = package_visibility(owner,name,token)
+            if visibility is not None:
+                break
+            time.sleep(2)
         assert visibility == "private"
     finally:
         subprocess.run(["docker","logout","ghcr.io"],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)

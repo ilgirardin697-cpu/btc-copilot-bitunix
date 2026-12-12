@@ -94,7 +94,7 @@ def prepare(out):
         docker.append("COPY "+json.dumps([name,"/app/"+name]))
     rel = HERE.relative_to(ROOT).as_posix()
     docker.append("COPY "+json.dumps([rel+"/source_manifest.json","/app/source_manifest.json"]))
-    docker.append("RUN python -I /app/"+rel+"/launch.py --isolation-check > /tmp/igod-isolation.json")
+    docker.append("RUN python -B -I /app/"+rel+"/launch.py --isolation-check > /tmp/igod-isolation.json")
     docker.append("FROM base AS verification")
     for name in checks:
         docker.append("COPY "+json.dumps([name,"/app/"+name]))
@@ -111,7 +111,7 @@ def prepare(out):
     # This dependency forces BuildKit to execute verification; tests and its
     # empty .git locator exist only in the discarded verification stage.
     docker.append("COPY --from=verification /tmp/igod-unit-tests.json /tmp/igod-unit-tests.json")
-    docker += ["ENTRYPOINT "+json.dumps(["python","-I","/app/"+rel+"/launch.py"])]
+    docker += ["ENTRYPOINT "+json.dumps(["python","-B","-I","/app/"+rel+"/launch.py"])]
     (HERE/"Dockerfile").write_text("\n".join(docker)+"\n",encoding="utf-8",newline="\n")
     (out/"Dockerfile").write_bytes((HERE/"Dockerfile").read_bytes())
     (out/rel/"source_manifest.json").write_bytes(target.read_bytes())

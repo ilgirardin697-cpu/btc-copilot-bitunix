@@ -1,9 +1,10 @@
 """Container launcher: drop root before imports, verify allowlist, then start paper."""
+import sys
+sys.dont_write_bytecode = True  # -I ignores PYTHONDONTWRITEBYTECODE.
 import importlib
 import json
 import os
 from pathlib import Path
-import sys
 
 ROOT = Path(__file__).resolve().parents[12]
 # Locate the exported app root without importing any repository runtime.
