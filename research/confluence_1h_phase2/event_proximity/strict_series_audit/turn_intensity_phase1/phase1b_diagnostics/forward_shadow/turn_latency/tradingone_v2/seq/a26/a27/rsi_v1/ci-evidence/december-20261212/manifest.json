@@ -1,0 +1,247 @@
+{
+  "archive_bytes": 4813238,
+  "archive_sha256": "6844f69aa7d702bb7f4a4d35dac9ec2b4bc621ffe8ff1a7d29cc230efcfd017a",
+  "artifact_id": 16630663160,
+  "artifact_run": 49007996687,
+  "files": {
+    "december/comparison.json": "1ca8fb319634562f3db10212c6a3cd501bb51bdc24167b5d7ddbfb39138b7cdd",
+    "december/data/15m.csv.gz": "8b775db0bf64db18cf8b2845954b4dad076e828749d33d61e0d000db367b4134",
+    "december/data/1h.csv.gz": "a2019070edb55e496784585b7cff2c60815b5d8aa2ab5075ffc7c79cd070698c",
+    "december/data/manifest.json": "525242eb143d8e0602af5d83dc7da04e6cece3d16b11dfb7975b1b0e3421c9b1",
+    "december/data/raw/seq26_data_15m.json": "3d92a8e89b7ba9e2a780cf61727c6bf94436d627e7f6d5fff228ca80f5e876db",
+    "december/data/raw/seq26_data_1h.json": "f8a102110fcb9793f0577c1340fb0f540d6c339ea8f4976a1f42f7802879f86c",
+    "december/data/raw/seq_data_15m_0.json": "e3d43280f87deb799d402ffe2b525dacfb3576e6cc44996de5c47ef8aad622d2",
+    "december/data/raw/seq_data_15m_1.json": "c680840ec9a9811cf8e38fdd796c0eec2d45a80145864c4aed64948d05597244",
+    "december/data/raw/seq_data_15m_2.json": "b3f25bcc3c39ddf1014383e3a6971b5e822303ff37e79b5da9fa819bdc1e504a",
+    "december/data/raw/seq_data_15m_3.json": "8f17db616a5c390d74d10f95093cfebefcecdca6a2571a72c56b8426e56fe311",
+    "december/data/raw/seq_data_1h_0.json": "62dc0ff695416a1679f9a48593cab8f3f9fe722afac5318c70f562c9964c4389",
+    "december/data/raw/seq_data_1h_1.json": "507b25cd865d0e49a39fdb68e42c929489e39cb38444a17e179b79f1764d5b28",
+    "december/data/raw/tv2_data_page_0.json": "7200b797bba38b972ed76b725cfb5a60deb838e56ac1f961947c74b06472f253",
+    "december/data/raw/tv2_data_page_1.json": "d1a45e656bb3475cf11d21d62c7def136cc6b13f873a18b582c021fd5c971af4",
+    "december/data/raw/tv2_data_page_2.json": "d05bd1ce6e8e2f2d36b25ccbd196e243d257e7c9c57d0d922277af73f0163771",
+    "december/data/raw/tv2_data_page_3.json": "c4b8f66a18e3fe23277ee2667d45be429b831b6bf4c3d41c6d5469eaf8a1a53b",
+    "december/extended_18nov_11dec/LOW27_ALMA4/decisions.csv": "1f59c053c1d292743927235d72ca80a4d585081bc0a402836500cb35358efc66",
+    "december/extended_18nov_11dec/LOW27_ALMA4/entries.csv": "c4a81b236a716228f9c927e640d485254ab13f122780254993529459d34db144",
+    "december/extended_18nov_11dec/LOW27_ALMA4/equity.csv": "d3a22cb41b72b918c81a323beec558d5f0edeb99038af78c52305a6c63ee3e13",
+    "december/extended_18nov_11dec/LOW27_ALMA4/fills.csv": "c2fcaa50d01152ae00e202226c760ef94183edb2ad8dcbf90fe6175a4e91f850",
+    "december/extended_18nov_11dec/LOW27_ALMA4/ledger.jsonl.gz": "18d30ea74dadabf2d8fc1734edeca41046976e6a38fd7a0ff982402a31e27d8d",
+    "december/extended_18nov_11dec/LOW27_ALMA4/rejections.csv": "c77982088fb9e6c49929c5863da8a90873cc6a22a746426921dae8e62a41db09",
+    "december/extended_18nov_11dec/LOW27_ALMA4/trades.csv": "f0fa191a8c8aac28b4fcb7af594cf53a75fefac9c186263cec9cfd708067a39a",
+    "december/extended_18nov_11dec/LOW27_SMA4/decisions.csv": "db99b5ea03efff6f445441c86deb1017d829e8e02b33eeb10615d065381175a2",
+    "december/extended_18nov_11dec/LOW27_SMA4/entries.csv": "7e3965ba56b67773145e2db30938b8fc99ed2a4fd90f9d1d9d08fd133617c78e",
+    "december/extended_18nov_11dec/LOW27_SMA4/equity.csv": "6f653e59c59543035601427524ef303ef33c9cafeae695279e42544f964c134b",
+    "december/extended_18nov_11dec/LOW27_SMA4/fills.csv": "069daeb539094f9af846dab18a82c54a2bc26e168610004ab00d05385e03afda",
+    "december/extended_18nov_11dec/LOW27_SMA4/ledger.jsonl.gz": "689e940f8ea36434ead3f6d135106fc2cbf607afbf9a8439e52525d179776eb4",
+    "december/extended_18nov_11dec/LOW27_SMA4/rejections.csv": "be1875cf18982809495e7fdb1e5c93a4442f6f2292b2ad5e25799a1b4b2bb030",
+    "december/extended_18nov_11dec/LOW27_SMA4/trades.csv": "ef84de1cd036496ad4b73f2b218ee25d8d024d8a8b7bf1872b64ad6719450291",
+    "december/extended_18nov_11dec/LOW29_EMA4/decisions.csv": "ad0d0fe450a7005d92d997ea673b3e48cccf65927236ff91ab46a69bb44328c8",
+    "december/extended_18nov_11dec/LOW29_EMA4/entries.csv": "0330496d4b4b23e3b1208d878f6e52f8b2fc31f7ee8697cedd1d839d55bedf8d",
+    "december/extended_18nov_11dec/LOW29_EMA4/equity.csv": "a706c965fd61912b6a48f0e960cd2c8d91e05eed574618a2c8cfed3d7492c513",
+    "december/extended_18nov_11dec/LOW29_EMA4/fills.csv": "d5291e0c3116945a3a636cbdb978305d7400449da429c0fba33a5584a17daa1f",
+    "december/extended_18nov_11dec/LOW29_EMA4/ledger.jsonl.gz": "0078df7628f921cd494db839f4763d9d45d092944c45fa64b2ed363332b0e17b",
+    "december/extended_18nov_11dec/LOW29_EMA4/rejections.csv": "2c820e95f31095c8fb1ea91a65152c7b5e50df49fb58b38974ffee49a10f7de9",
+    "december/extended_18nov_11dec/LOW29_EMA4/trades.csv": "10af8534be6ee34897684d3d3082f5d39ed4a85eb4a8fac6ebaae49e20b46f9d",
+    "december/extended_18nov_11dec/summary.json": "47e8c370a743ce3767cf57dff5f3dac5ab0021a7190b4794637c941d91817b03",
+    "december/extended_18nov_11dec_data/15m.csv.gz": "6ca92b1c042c2e8ad4d74d6d9ba2fd831658c3498ec5469816d18cb084eea211",
+    "december/extended_18nov_11dec_data/1h.csv.gz": "9bca7cc4450d06ec89aeb750b0318db545d1d7b68e4360f5a2793aa4487d0f6e",
+    "december/extended_18nov_11dec_data/manifest.json": "52b9f2d629bc82334ce91dca704a86f0e1c290f46f27e3b5ca4821261465f908",
+    "december/extended_18nov_11dec_data/raw/n000.json": "bba618c5a591a0eaf203296b3a084ddcce199cc9364e2a5cab74159fce1034eb",
+    "december/extended_18nov_11dec_data/raw/n001.json": "f9c0d9f419fba037b3fee8a018185760a180ca13584412c86d22e2b3cd7fa5aa",
+    "december/extended_18nov_11dec_data/raw/n002.json": "211662e0b821e4ad4ca771bba7b914cad42b091a6521755b321adc02a2e11b47",
+    "december/extended_18nov_11dec_data/raw/n003.json": "ac83e4d4d602f08f28bfa21778a516074c2ed60b2ff22761d25e1789f83075a2",
+    "december/extended_18nov_11dec_data/raw/n004.json": "1b7f04a25e3a5fbc7000c23eda203d8fd5a08a591a0de64efff09aa7664d9c5f",
+    "december/extended_18nov_11dec_data/raw/o000.json": "7200b797bba38b972ed76b725cfb5a60deb838e56ac1f961947c74b06472f253",
+    "december/extended_18nov_11dec_data/raw/o001.json": "d1a45e656bb3475cf11d21d62c7def136cc6b13f873a18b582c021fd5c971af4",
+    "december/extended_18nov_11dec_data/raw/o002.json": "d05bd1ce6e8e2f2d36b25ccbd196e243d257e7c9c57d0d922277af73f0163771",
+    "december/extended_18nov_11dec_data/raw/o003.json": "c4b8f66a18e3fe23277ee2667d45be429b831b6bf4c3d41c6d5469eaf8a1a53b",
+    "december/extended_18nov_11dec_data/raw/o004.json": "e3d43280f87deb799d402ffe2b525dacfb3576e6cc44996de5c47ef8aad622d2",
+    "december/extended_18nov_11dec_data/raw/o005.json": "c680840ec9a9811cf8e38fdd796c0eec2d45a80145864c4aed64948d05597244",
+    "december/extended_18nov_11dec_data/raw/o006.json": "b3f25bcc3c39ddf1014383e3a6971b5e822303ff37e79b5da9fa819bdc1e504a",
+    "december/extended_18nov_11dec_data/raw/o007.json": "8f17db616a5c390d74d10f95093cfebefcecdca6a2571a72c56b8426e56fe311",
+    "december/extended_18nov_11dec_data/raw/o008.json": "62dc0ff695416a1679f9a48593cab8f3f9fe722afac5318c70f562c9964c4389",
+    "december/extended_18nov_11dec_data/raw/o009.json": "507b25cd865d0e49a39fdb68e42c929489e39cb38444a17e179b79f1764d5b28",
+    "december/extended_18nov_11dec_data/raw/o010.json": "3d92a8e89b7ba9e2a780cf61727c6bf94436d627e7f6d5fff228ca80f5e876db",
+    "december/extended_18nov_11dec_data/raw/o011.json": "f8a102110fcb9793f0577c1340fb0f540d6c339ea8f4976a1f42f7802879f86c",
+    "december/f19-original.sqlite": "2fe6c2767c15f27d86584282fdc4348bd8d036d441726ac41e51403c1184e941",
+    "december/new_raw/r000.json": "bba618c5a591a0eaf203296b3a084ddcce199cc9364e2a5cab74159fce1034eb",
+    "december/new_raw/r001.json": "f9c0d9f419fba037b3fee8a018185760a180ca13584412c86d22e2b3cd7fa5aa",
+    "december/new_raw/r002.json": "211662e0b821e4ad4ca771bba7b914cad42b091a6521755b321adc02a2e11b47",
+    "december/new_raw/r003.json": "ac83e4d4d602f08f28bfa21778a516074c2ed60b2ff22761d25e1789f83075a2",
+    "december/new_raw/r004.json": "1b7f04a25e3a5fbc7000c23eda203d8fd5a08a591a0de64efff09aa7664d9c5f",
+    "december/pending_27nov_11dec/LOW27_ALMA4/decisions.csv": "8714466b7b0f9090f1d586044420cfdf2a2a25f1a1b794b0f959d97594817ff1",
+    "december/pending_27nov_11dec/LOW27_ALMA4/entries.csv": "584947183af5118938915a5b0d874b1676b592a99c6cd32ff2df2c0d618ee9cc",
+    "december/pending_27nov_11dec/LOW27_ALMA4/equity.csv": "4705944961aea6850256ee9dc9bfe4814740a0bbbd59669030b006725da18c5d",
+    "december/pending_27nov_11dec/LOW27_ALMA4/fills.csv": "626baa80128a8022fa0b9980de089610488be3653d13d02df26c89ed718a719e",
+    "december/pending_27nov_11dec/LOW27_ALMA4/ledger.jsonl.gz": "c517b421519d02dc1cf859122449ea3763953faaee84786f5405659c93247ed0",
+    "december/pending_27nov_11dec/LOW27_ALMA4/rejections.csv": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "december/pending_27nov_11dec/LOW27_ALMA4/trades.csv": "f1e27874efc043351d309101f96c2f2f8b4e958b5a570ff1ab23f5a267846f7a",
+    "december/pending_27nov_11dec/LOW27_SMA4/decisions.csv": "2f0bf874493bbe5ede4f0eeb90682176134f6b0d93037dfa5d6fde4727342df0",
+    "december/pending_27nov_11dec/LOW27_SMA4/entries.csv": "b3fe94121f8d0ea79ba4f2c574cfa19348166d4aad8efce89fbe98af88711dbe",
+    "december/pending_27nov_11dec/LOW27_SMA4/equity.csv": "480e8ae3cc7bbeebbd644120d3235fa646366d857b9be745427799c1799515b4",
+    "december/pending_27nov_11dec/LOW27_SMA4/fills.csv": "03c03f875ec9ee77fc166d5a232fc5eeb5e4f558e7fd3e6df35af91064a9ecdd",
+    "december/pending_27nov_11dec/LOW27_SMA4/ledger.jsonl.gz": "d58c2b9bf8f8cc60c89e28098d290a9db9e40fed409cd143ae45077aa8f0adcc",
+    "december/pending_27nov_11dec/LOW27_SMA4/rejections.csv": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+    "december/pending_27nov_11dec/LOW27_SMA4/trades.csv": "97fe0f8ffe5d0425157c0ba89d3e527b7d5f58fe16ebe1b445804902fef680e8",
+    "december/pending_27nov_11dec/LOW29_EMA4/decisions.csv": "e90cfd86f6a6b1e046033469a5683f14ee9ffc12cc41a4f3e7603f1422b968ff",
+    "december/pending_27nov_11dec/LOW29_EMA4/entries.csv": "19efbe06f0db7a1a11d66aacdc481c72b4d0afe6b3fbb7a8daae18c8f409603d",
+    "december/pending_27nov_11dec/LOW29_EMA4/equity.csv": "93e5f578ef3e956924a4ada785819d309a6943671f50c010103ef0619a47bbe6",
+    "december/pending_27nov_11dec/LOW29_EMA4/fills.csv": "27407b26d242684adce9d17a4c7af629594cce2b83af80a0d1d72b28dc22467a",
+    "december/pending_27nov_11dec/LOW29_EMA4/ledger.jsonl.gz": "3fa0b6bb35e516b64c0e77d82a23ba18136e5b4dd9efeae898ec55ad74f3b20d",
+    "december/pending_27nov_11dec/LOW29_EMA4/rejections.csv": "675819ab4399007b5e4cacf2c522c787fc60bedd343646f4874d15e6dc68d539",
+    "december/pending_27nov_11dec/LOW29_EMA4/trades.csv": "cbe0c03894294f799ae44a53c4b7a66950e5e8788ebf314e96d3b635f32d7be2",
+    "december/pending_27nov_11dec/summary.json": "d0115240447fff6f94fb89b61b5ff41b24444f5c374a69968cea706f9082e9d8",
+    "december/pending_27nov_11dec_data/15m.csv.gz": "cb03016fdda0fda374c955b3adfe89c3a458431da49d7e373076d3085ae97e9b",
+    "december/pending_27nov_11dec_data/1h.csv.gz": "3cafaeb3a13341b0cfa2374a88adc4a35f4a7d8884f0b5abba1c2ce4b8716057",
+    "december/pending_27nov_11dec_data/manifest.json": "23c05dd306b1ef6d82f2279482efbd4426c886d4cc01055f928ef48e396c0401",
+    "december/pending_27nov_11dec_data/raw/n000.json": "bba618c5a591a0eaf203296b3a084ddcce199cc9364e2a5cab74159fce1034eb",
+    "december/pending_27nov_11dec_data/raw/n001.json": "f9c0d9f419fba037b3fee8a018185760a180ca13584412c86d22e2b3cd7fa5aa",
+    "december/pending_27nov_11dec_data/raw/n002.json": "211662e0b821e4ad4ca771bba7b914cad42b091a6521755b321adc02a2e11b47",
+    "december/pending_27nov_11dec_data/raw/n003.json": "ac83e4d4d602f08f28bfa21778a516074c2ed60b2ff22761d25e1789f83075a2",
+    "december/pending_27nov_11dec_data/raw/n004.json": "1b7f04a25e3a5fbc7000c23eda203d8fd5a08a591a0de64efff09aa7664d9c5f",
+    "december/pending_27nov_11dec_data/raw/o000.json": "7200b797bba38b972ed76b725cfb5a60deb838e56ac1f961947c74b06472f253",
+    "december/pending_27nov_11dec_data/raw/o001.json": "d1a45e656bb3475cf11d21d62c7def136cc6b13f873a18b582c021fd5c971af4",
+    "december/pending_27nov_11dec_data/raw/o002.json": "d05bd1ce6e8e2f2d36b25ccbd196e243d257e7c9c57d0d922277af73f0163771",
+    "december/pending_27nov_11dec_data/raw/o003.json": "c4b8f66a18e3fe23277ee2667d45be429b831b6bf4c3d41c6d5469eaf8a1a53b",
+    "december/pending_27nov_11dec_data/raw/o004.json": "e3d43280f87deb799d402ffe2b525dacfb3576e6cc44996de5c47ef8aad622d2",
+    "december/pending_27nov_11dec_data/raw/o005.json": "c680840ec9a9811cf8e38fdd796c0eec2d45a80145864c4aed64948d05597244",
+    "december/pending_27nov_11dec_data/raw/o006.json": "b3f25bcc3c39ddf1014383e3a6971b5e822303ff37e79b5da9fa819bdc1e504a",
+    "december/pending_27nov_11dec_data/raw/o007.json": "8f17db616a5c390d74d10f95093cfebefcecdca6a2571a72c56b8426e56fe311",
+    "december/pending_27nov_11dec_data/raw/o008.json": "62dc0ff695416a1679f9a48593cab8f3f9fe722afac5318c70f562c9964c4389",
+    "december/pending_27nov_11dec_data/raw/o009.json": "507b25cd865d0e49a39fdb68e42c929489e39cb38444a17e179b79f1764d5b28",
+    "december/pending_27nov_11dec_data/raw/o010.json": "3d92a8e89b7ba9e2a780cf61727c6bf94436d627e7f6d5fff228ca80f5e876db",
+    "december/pending_27nov_11dec_data/raw/o011.json": "f8a102110fcb9793f0577c1340fb0f540d6c339ea8f4976a1f42f7802879f86c",
+    "historical-summary.json": "1ca8fb319634562f3db10212c6a3cd501bb51bdc24167b5d7ddbfb39138b7cdd"
+  },
+  "mode": "PUBLIC_SPOT_SYNTHETIC_PAPER_HISTORICAL_ONLY",
+  "parts": [
+    {
+      "bytes": 196608,
+      "file": "part-000.b64",
+      "sha256": "d9e95be01dff87f7ce48e43ca3d6e5c3b0037dd175f6c6ec2d7ed6596e917bce"
+    },
+    {
+      "bytes": 196608,
+      "file": "part-001.b64",
+      "sha256": "560d309d1fdbe7cceb931c11c3b9bd42cd0b7bbfcab3496621a114879419b137"
+    },
+    {
+      "bytes": 196608,
+      "file": "part-002.b64",
+      "sha256": "aff6b4d22c447081a53b2a2d878ca2225fefa6594a04ba91799141081497755f"
+    },
+    {
+      "bytes": 196608,
+      "file": "part-003.b64",
+      "sha256": "24a6f1d9416db7d283a9dcfe7f1aa33678609df0d7b515743819dcfb38a3b960"
+    },
+    {
+      "bytes": 196608,
+      "file": "part-004.b64",
+      "sha256": "2d0fccaae5e55943948c937d8cfa0cf3283811abdff909856d86f476d158dd3e"
+    },
+    {
+      "bytes": 196608,
+      "file": "part-005.b64",
+      "sha256": "62712eb53d600fb2cee2d7b003800e74cd76094474f3590ab37154c201d06fd4"
+    },
+    {
+      "bytes": 196608,
+      "file": "part-006.b64",
+      "sha256": "90ba7df717c4d65fcb252956a171ff9bbb16b06053fb1e30fe4608dece1389f1"
+    },
+    {
+      "bytes": 196608,
+      "file": "part-007.b64",
+      "sha256": "1449f3bde683442dfd2182b9fe6e805ea3e0c22a5434c3b234ca94f3c12211b7"
+    },
+    {
+      "bytes": 196608,
+      "file": "part-008.b64",
+      "sha256": "6e1b47112aa26a77198676314d5249fd0094006d037d4656a7166aa6e171f380"
+    },
+    {
+      "bytes": 196608,
+      "file": "part-009.b64",
+      "sha256": "55f58fcbcb2d896f6dae88052aee038b71d7b9cc992db9e151759667209118f6"
+    },
+    {
+      "bytes": 196608,
+      "file": "part-010.b64",
+      "sha256": "aca093011397569a4302f9a64f017508ee0c22665f98f3c85d6ff8eb734f3bda"
+    },
+    {
+      "bytes": 196608,
+      "file": "part-011.b64",
+      "sha256": "fe1945494647d6fbe7f2d0baa7088361cde2f15d52b703f008c246af4cbbf1aa"
+    },
+    {
+      "bytes": 196608,
+      "file": "part-012.b64",
+      "sha256": "823023481e182a8d81e3e967cdd898a0b0d2e088a3b3a190a8bf2c23cb81db9a"
+    },
+    {
+      "bytes": 196608,
+      "file": "part-013.b64",
+      "sha256": "d49c21bbf5bf37057b45d46ec45714551224d70f8c10d79777c3cb953b5c8bab"
+    },
+    {
+      "bytes": 196608,
+      "file": "part-014.b64",
+      "sha256": "755f316d543580149194bc9d6ea71a7990d2c99fa5483f16f119816f7376e179"
+    },
+    {
+      "bytes": 196608,
+      "file": "part-015.b64",
+      "sha256": "87b45e4d74d3e8eb6bd1bc4be2a1880932a525d305b185fcc0e3ab79f539edda"
+    },
+    {
+      "bytes": 196608,
+      "file": "part-016.b64",
+      "sha256": "4947a88929073021c9ad4bd2fa2bd74b714d1b974a42777ac5d7a12d1f892786"
+    },
+    {
+      "bytes": 196608,
+      "file": "part-017.b64",
+      "sha256": "262cd67b95299a06041babcd14c87046c5e7c4bb6ebe406c4c28c69a582b22d0"
+    },
+    {
+      "bytes": 196608,
+      "file": "part-018.b64",
+      "sha256": "2a782496d5d168526b2a6c528f5a86adadaa9a75805ed52f96a5f54c983c6878"
+    },
+    {
+      "bytes": 196608,
+      "file": "part-019.b64",
+      "sha256": "f7e2b715cf1e6d4cc5441d85ae8f5674b3f0480ffbd52a164058372bba0c68bc"
+    },
+    {
+      "bytes": 196608,
+      "file": "part-020.b64",
+      "sha256": "43fed1f6db5cb0805f89b4013c00730db4e6945212e5448fc668ec28b32fff9d"
+    },
+    {
+      "bytes": 196608,
+      "file": "part-021.b64",
+      "sha256": "679cb8f2f08c443a6f67d1ca338e5eb489d31f0ba6d61b89a0921634cb476d92"
+    },
+    {
+      "bytes": 196608,
+      "file": "part-022.b64",
+      "sha256": "b1258a18a5520180a1b08a93d9ab53dfe87a5c0a21f934f792fa3de5fbbd569a"
+    },
+    {
+      "bytes": 196608,
+      "file": "part-023.b64",
+      "sha256": "2c49c658c215cba8f4dbd0749581b9bfcf1d76e6504bab3581fe048649244196"
+    },
+    {
+      "bytes": 94646,
+      "file": "part-024.b64",
+      "sha256": "0d70e5d644ce6df9a2c5b07e1b7ec24d818c5d50fdd0a8e5bbd2ed39cc4511f6"
+    }
+  ],
+  "real_execution": false,
+  "reconstruction": "Strict base64-decode parts in manifest order, verify each decoded SHA and size, concatenate, verify archive SHA and size, verify ZIP CRC and all inner SHA256 before use.",
+  "source_commit": "51bdfde28f04116a1a5bb3bd386cd24be8b6f9fc",
+  "trade_authority": "NONE"
+}

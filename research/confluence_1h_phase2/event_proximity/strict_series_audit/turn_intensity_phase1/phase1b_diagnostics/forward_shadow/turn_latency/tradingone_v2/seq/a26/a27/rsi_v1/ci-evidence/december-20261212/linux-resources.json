@@ -1,0 +1,55 @@
+{
+  "mode": "SYNTHETIC_OFFLINE_BENCHMARK_NOT_MARKET_RESULTS",
+  "python": "3.12.16",
+  "platform": "linux",
+  "accounts": 3,
+  "quote_observations": 2000,
+  "wall_seconds": 22.487537449,
+  "cpu_seconds": 21.907264064,
+  "cpu_seconds_per_observation": 0.010953632032,
+  "mean_vcpu_at_5s": 0.0021907264064,
+  "python_tracemalloc_peak_bytes": 43486,
+  "initial": {
+    "sqlite_bytes": {
+      "main": 1355776,
+      "-wal": 0,
+      "-shm": 32768,
+      ".lease": 0
+    },
+    "sqlite_total_bytes": 1388544,
+    "archived_quote_files": 0,
+    "process_cpu_seconds": 3.175040781,
+    "peak_rss_bytes_linux": 103841792,
+    "events": 18,
+    "receipts": 8
+  },
+  "final": {
+    "sqlite_bytes": {
+      "main": 6438912,
+      "-wal": 0,
+      "-shm": 32768,
+      ".lease": 0
+    },
+    "sqlite_total_bytes": 6471680,
+    "archived_quote_files": 0,
+    "process_cpu_seconds": 25.084015366,
+    "peak_rss_bytes_linux": 103841792,
+    "events": 6018,
+    "receipts": 2008
+  },
+  "native_peak_working_set_bytes_windows": null,
+  "sqlite_growth_bytes": 5083136,
+  "sqlite_bytes_per_observation": 2541.568,
+  "sqlite_bytes_per_day_at_continuous_exposure": 43918295.04000001,
+  "one_GB_capacity_days_at_continuous_exposure": 22.737937688393465,
+  "peak_sqlite_file_bytes": 10661800,
+  "limitations": [
+    "Synthetic three-open-position quote path; not a Linux/Railway measurement",
+    "Does not include H1 recalculation, network wait or daily report CPU",
+    "tracemalloc measures Python allocations, not full process RSS",
+    "CPU figures include tracemalloc overhead; actual Railway CPU/RSS remain unmeasured",
+    "No private credentials, public HTTP, orders, signal optimization or live service"
+  ],
+  "real_execution": false,
+  "trade_authority": "NONE"
+}
