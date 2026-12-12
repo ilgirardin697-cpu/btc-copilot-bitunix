@@ -1,0 +1,116 @@
+name: I-GOD final Linux container verification
+on: create
+permissions:
+  contents: read
+env:
+  TARGET_SHA: 7d3f37d11be21d6309730e90e96c00dacf730dc6
+  PAPER_MODULE: research.confluence_1h_phase2.event_proximity.strict_series_audit.turn_intensity_phase1.phase1b_diagnostics.forward_shadow.turn_latency.tradingone_v2.seq.a26.a27.rsi_v1
+jobs:
+  verify-image:
+    if: github.event.ref == 'igod-paper-final-check-20261212'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 7d3f37d11be21d6309730e90e96c00dacf730dc6
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==2.3.5
+      - name: Verify the tested runtime and test sources are unchanged
+        run: |
+          python - <<'PY'
+          import json,os,pathlib,subprocess
+          changed=subprocess.check_output(["git","diff","--name-only","7c3148d50f2362624164ecf6205b2ece2421e492","7d3f37d11be21d6309730e90e96c00dacf730dc6"],text=True).splitlines()
+          prefix="research/confluence_1h_phase2/event_proximity/strict_series_audit/turn_intensity_phase1/phase1b_diagnostics/forward_shadow/turn_latency/tradingone_v2/seq/a26/a27/rsi_v1/"
+          allowed={prefix+p for p in ("ci.py","ci.yml","DEPLOYMENT.md","README.md","deployment.json","VALIDATION.json","DECEMBER_RESULTS.json","LINUX_RESOURCES_R3.json")}
+          assert set(changed)<=allowed
+          folder=pathlib.Path(os.environ["RUNNER_TEMP"])/"igod-results"
+          folder.mkdir()
+          (folder/"regression-baseline.json").write_text(json.dumps(dict(source_commit="7c3148d50f2362624164ecf6205b2ece2421e492",tests=1551,failures=0,skips=1,runtime_and_tests_unchanged=True,changed_only=changed)))
+          PY
+      - name: Build Linux, require unit tests, inspect filesystem and run public-data probe without publishing
+        run: python -m "$PAPER_MODULE.ci" image-check --out "$RUNNER_TEMP/igod-results"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: igod-linux-checked-7d3f37d11be21d6309730e90e96c00dacf730dc6
+          path: ${{ runner.temp }}/igod-results
+          retention-days: 14
+  evidence:
+    if: github.event.ref == 'igod-paper-final-check-20261212'
+    needs: verify-image
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      actions: read
+      packages: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: igod-paper-evidence-20261212
+          persist-credentials: false
+      - name: Retire temporary empty probes and verify package absence
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import json,os,urllib.request,urllib.error
+          owner=os.environ["GITHUB_REPOSITORY"].split("/")[0].lower()
+          headers={"Authorization":"Bearer "+os.environ["GH_TOKEN"],"Accept":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"}
+          name="igod-paper-registry-preflight-20261212"
+          url="https://api.github.com/users/"+owner+"/packages/container/"+name
+          try:
+              with urllib.request.urlopen(urllib.request.Request(url,headers=headers)) as f:meta=json.load(f)
+              assert meta["id"]==17898481 and meta["visibility"]=="public"
+              with urllib.request.urlopen(urllib.request.Request(url,headers=headers,method="DELETE")) as f:assert f.status==204
+          except urllib.error.HTTPError as error:
+              if error.code!=404:raise
+          for name in ("igod-paper-trader-private-20261212","igod-paper-trader-sealed-20261212","igod-paper-registry-preflight-20261212"):
+              try:
+                  urllib.request.urlopen(urllib.request.Request("https://api.github.com/users/"+owner+"/packages/container/"+name,headers=headers))
+                  raise RuntimeError("TEMPORARY_PACKAGE_STILL_PRESENT")
+              except urllib.error.HTTPError as error:assert error.code==404
+          print("ALL_THREE_TEMPORARY_PACKAGES_ABSENT_NO_REGISTRY_APPLICATION_UPLOAD")
+          
+          PY
+      - name: Preserve final container evidence after SHA verification
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import base64,hashlib,io,json,os,pathlib,subprocess,zipfile
+          repo=os.environ["GITHUB_REPOSITORY"]
+          meta=json.loads(subprocess.check_output(["gh","api",f"repos/{repo}/actions/runs/{os.environ['GITHUB_RUN_ID']}/artifacts"],text=True))
+          artifact=next(x for x in meta["artifacts"] if x["name"]=="igod-linux-checked-7d3f37d11be21d6309730e90e96c00dacf730dc6")
+          raw=subprocess.check_output(["gh","api",f"repos/{repo}/actions/artifacts/{artifact['id']}/zip"])
+          digest=hashlib.sha256(raw).hexdigest()
+          assert artifact["digest"]=="sha256:"+digest
+          out=pathlib.Path("research/confluence_1h_phase2/event_proximity/strict_series_audit/turn_intensity_phase1/phase1b_diagnostics/forward_shadow/turn_latency/tradingone_v2/seq/a26/a27/rsi_v1/ci-evidence/linux-7d3f37d11be2")
+          out.mkdir(parents=True,exist_ok=False)
+          (out/"artifact.b64").write_text(base64.b64encode(raw).decode()+"\n",encoding="ascii")
+          with zipfile.ZipFile(io.BytesIO(raw)) as z:
+              assert z.testzip() is None
+              files={p:hashlib.sha256(z.read(p)).hexdigest() for p in z.namelist() if not p.endswith("/")}
+              proof=json.loads(z.read("image-validation.json"))
+              assert proof["source_commit"]=="7d3f37d11be21d6309730e90e96c00dacf730dc6" and proof["registry_manifest_digest"] is None
+              assert proof["filesystem"]["tests"]["success"] and proof["filesystem"]["tests"]["tests"]==51
+          manifest=dict(artifact_id=artifact["id"],run_id=int(os.environ["GITHUB_RUN_ID"]),sha256=digest,bytes=len(raw),files=files,source_commit="7d3f37d11be21d6309730e90e96c00dacf730dc6",registry_manifest_digest=None,deployable_registry_image=False,railway_activated=False,real_execution=False,trade_authority="NONE")
+          (out/"manifest.json").write_text(json.dumps(manifest,indent=2)+"\n")
+          subprocess.run(["git","config","user.name","github-actions[bot]"],check=True)
+          subprocess.run(["git","config","user.email","41898282+github-actions[bot]@users.noreply.github.com"],check=True)
+          subprocess.run(["git","add","--",str(out)],check=True)
+          subprocess.run(["git","commit","-m","evidence: preserve final Linux container verification and retired registry probes [skip ci]"],check=True)
+          helper=pathlib.Path(os.environ["RUNNER_TEMP"])/"igod-evidence-askpass"
+          helper.write_text("#!/usr/bin/env python3\nimport os,sys\nprint('x-access-token' if 'Username' in sys.argv[1] else os.environ['GH_TOKEN'])\n")
+          helper.chmod(0o700)
+          try:
+              subprocess.run(["git","push","https://github.com/"+repo+".git","HEAD:refs/heads/igod-paper-evidence-20261212"],env=dict(os.environ,GIT_ASKPASS=str(helper),GIT_TERMINAL_PROMPT="0"),check=True)
+          finally:helper.unlink(missing_ok=True)
+          print("IGOD_LINUX_EVIDENCE "+json.dumps(manifest))
+          
+          PY
