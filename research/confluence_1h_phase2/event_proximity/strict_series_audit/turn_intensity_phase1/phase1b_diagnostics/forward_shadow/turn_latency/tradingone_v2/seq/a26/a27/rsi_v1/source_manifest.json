@@ -3,7 +3,7 @@
   "trade_authority": "NONE",
   "real_execution": false,
   "files": {
-    "research/__init__.py": "16662c9a067a77a06b870651945a6198414efb42ee3e4b96464401e1dbce6a79",
+    "research/__init__.py": "b3701ab22a02d927841b3f80d345d08af08ca5a7b2ddbf0102be6e5f650ee4ce",
     "research/confluence_1h/__init__.py": "5212d7e7b68270fa87499cd2fa4ee7afdf638ab7750db37ccedc361a94747172",
     "research/confluence_1h/indicators.py": "4309d799b56bb8ae257d1d060f420312c4f97e3d027b2c1a550eae8bd08331ec",
     "research/confluence_1h_phase2/__init__.py": "0d78c4c5f8a4c9f0ff1fcc2c89f2ef61f55a8290bf2c5646bf7fc12c41f310f6",

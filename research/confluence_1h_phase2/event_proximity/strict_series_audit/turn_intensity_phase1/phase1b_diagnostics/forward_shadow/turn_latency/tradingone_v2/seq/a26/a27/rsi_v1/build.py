@@ -69,7 +69,7 @@ def closure():
 def prepare(out):
     out.mkdir(parents=True,exist_ok=False)
     files = closure()
-    sources = {p.relative_to(ROOT).as_posix():p.read_bytes() for p in files}
+    sources = {p.relative_to(ROOT).as_posix():p.read_bytes().replace(b"\r\n",b"\n") for p in files}
     checks = {p.relative_to(ROOT).as_posix():p.read_bytes()
               for p in (HERE/"test_pilot.py",HERE/"test_isolation.py",HERE/"test_storage.py")}
     manifest = dict(schema=1,trade_authority="NONE",real_execution=False,
