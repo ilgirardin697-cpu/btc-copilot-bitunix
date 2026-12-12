@@ -1,0 +1,78 @@
+name: I-GOD isolated paper validation
+# Auxiliary branch only. A create event avoids rerunning production workflows
+# for the transport commit marked [skip ci]; PR58 itself never skips checks.
+on: create
+permissions:
+  contents: read
+env:
+  TARGET_SHA: 1b7af676a8bbbe81285cd4cf9df3ca5440ce5100
+  PAPER_MODULE: research.confluence_1h_phase2.event_proximity.strict_series_audit.turn_intensity_phase1.phase1b_diagnostics.forward_shadow.turn_latency.tradingone_v2.seq.a26.a27.rsi_v1
+jobs:
+  verify-image:
+    if: github.event.ref == 'igod-paper-activation-check-20261212-06'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 1b7af676a8bbbe81285cd4cf9df3ca5440ce5100
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Install documented test dependencies
+        run: python -m pip install -r requirements.txt -r research/confluence_1h/requirements-research.txt numpy==2.3.5
+      - name: Prove runtime and tests match the completed 1551-test regression
+        run: |
+          test "$(git diff --name-only 7c3148d50f2362624164ecf6205b2ece2421e492 1b7af676a8bbbe81285cd4cf9df3ca5440ce5100)" = "research/confluence_1h_phase2/event_proximity/strict_series_audit/turn_intensity_phase1/phase1b_diagnostics/forward_shadow/turn_latency/tradingone_v2/seq/a26/a27/rsi_v1/ci.py"
+      - name: Remove only the inadvertently public test package
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python - <<'PY'
+          import json,os,urllib.request,urllib.error,subprocess,pathlib
+          owner=os.environ["GITHUB_REPOSITORY"].split("/")[0].lower()
+          route="https://api.github.com/users/"+owner+"/packages/container/igod-paper-trader-private-20261212"
+          headers={"Authorization":"Bearer "+os.environ["GH_TOKEN"],"Accept":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"}
+          def get(url):
+              with urllib.request.urlopen(urllib.request.Request(url,headers=headers),timeout=30) as f:return json.load(f)
+          try:meta=get(route)
+          except urllib.error.HTTPError as error:
+              if error.code!=404:raise
+              meta=None
+          if meta is not None:
+              assert meta["id"]==17898015 and meta["name"]=="igod-paper-trader-private-20261212"
+              assert meta["visibility"]=="public" and meta["repository"]["full_name"]==os.environ["GITHUB_REPOSITORY"]
+              versions=get(route+"/versions")
+              tags={tag for version in versions for tag in version.get("metadata",{}).get("container",{}).get("tags",[])}
+              assert tags <= {"51bdfde28f04116a1a5bb3bd386cd24be8b6f9fc","935cd2726561279c42acb395a33f0d21d245f0fe"}
+              with urllib.request.urlopen(urllib.request.Request(route,headers=headers,method="DELETE"),timeout=30) as response:
+                  assert response.status==204
+          try:
+              get(route)
+              raise RuntimeError("PUBLIC_PACKAGE_STILL_PRESENT")
+          except urllib.error.HTTPError as error:
+              assert error.code==404
+          config=pathlib.Path(os.environ["RUNNER_TEMP"])/"empty-registry-cleanup-auth"
+          config.mkdir()
+          (config/"config.json").write_text('{"auths":{}}')
+          result=subprocess.run(["docker","--config",str(config),"pull","ghcr.io/"+owner+"/igod-paper-trader-private-20261212@sha256:7e3a6bdc2b12a9992ab2e282bbcb5829592847355d18a5f13574eee245c6c6d2"],text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
+          assert result.returncode!=0
+          print("PUBLIC_PACKAGE_REMOVED_AND_OLD_DIGEST_PULL_UNAVAILABLE")
+          print(result.stdout)
+          
+          PY
+      - name: Build, inspect, probe and push only a private image
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -m "$PAPER_MODULE.ci" image --out "$RUNNER_TEMP/igod-results"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: igod-linux-image-1b7af676a8bbbe81285cd4cf9df3ca5440ce5100
+          path: ${{ runner.temp }}/igod-results
+          retention-days: 14
